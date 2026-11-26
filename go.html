@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Redirecionando - Achados do dia</title>
+<base href="/">
+<link rel="stylesheet" href="styles.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<p class="sub"><a href="javascript:history.back()">&larr; voltar</a></p>
+<div id="alvo"></div>
+<p class="aviso" id="msg">Procurando a oferta...</p>
+<footer><p>Aviso de afiliado: ao continuar, voce vai para a loja por um link de afiliado.</p></footer>
+</div>
+<script src="data.js?v=40671347"></script>
+<script>
+const qs=new URLSearchParams(location.search);
+// D50: a saida e servida em /ir/<id>/<n> (rewrite para go.html); no navegador a query
+// nao existe nesse caminho, entao o id e a posicao vem tambem da propria rota.
+const rota=location.pathname.match(/^[/]ir[/]([^/]+)[/]([^/]+)[/]?$/)||[];
+const pid=qs.get('id')||decodeURIComponent(rota[1]||'');
+const p=(window.PRODUTOS||[]).find(x=>x.id===pid);
+const indice=qs.get('o')||decodeURIComponent(rota[2]||'')||'0';
+const o=p?.ofertas[Number(indice)];
+const alvo=document.getElementById('alvo'),msg=document.getElementById('msg');
+function https(u){
+  try{const parsed=new URL(u);return parsed.protocol==='https:'&&!parsed.username&&!parsed.password?u:null;}
+  catch{return null;}
+}
+function comUtm(u){
+  const corte=u.indexOf('#'), inicio=corte<0?u:u.slice(0,corte), fragmento=corte<0?'':u.slice(corte);
+  const alvo=new URL(inicio);
+  const lote=((p.videos||[]).filter(v=>v.tipo==='anuncio'&&v.lote)[0]||{}).lote||'sem-lote';
+  const faltam={utm_source:'achados-do-dia',utm_campaign:p.id,utm_content:lote};
+  for(const [nome,valor] of Object.entries(faltam)){
+    if(!alvo.searchParams.has(nome))alvo.searchParams.set(nome,valor);
+  }
+  return alvo.toString()+fragmento;
+}
+async function encaminhar(){
+  if(!o||!https(o.url)||!/^(0|[1-9]\d*)$/.test(indice)){
+    msg.textContent='Oferta não encontrada. Volte para a lista.';
+    return;
+  }
+  // Medicao de audiencia (C21): clique de saida. Disparado antes do redirecionamento,
+  // porque o UTM carimbado no destino vale para a loja e nao volta para o nosso painel.
+  try{window.va&&window.va('event',{name:'saida_afiliado',data:{id:p.id,plataforma:o.plataforma,indice:indice}});}catch(e){}
+  let destino=comUtm(https(o.urlAfiliado)||o.url);
+  try{
+    const consulta=new URLSearchParams({id:p.id,o:indice,url:o.url});
+    const resposta=await fetch('/api/afiliados?'+consulta,{cache:'no-store',signal:AbortSignal.timeout(1200)});
+    if(resposta.ok){
+      const link=await resposta.json();
+      const gerenciado=https(link.url);
+      if(link.gerenciado)destino=gerenciado?comUtm(gerenciado):comUtm(o.url);
+    }
+  }catch{ /* A oferta do catálogo continua acessível se a consulta falhar. */ }
+  alvo.innerHTML=`<article class="card" style="margin:16px 0">
+    <div class="pic"></div><div class="info"><span class="pill"></span>
+    <p class="tit"></p><p class="sig"></p><div class="row"><span class="pr"></span>
+    <a class="btn" id="ir" rel="nofollow sponsored noopener">Ir para a loja</a></div></div></article>`;
+  if(p.imagens?.[0]){
+    const img=document.createElement('img');
+    const media=new URL(p.imagens[0],location.href);
+    if(media.protocol==='https:'||media.origin===location.origin){img.src=media.href;img.alt='';alvo.querySelector('.pic').append(img);}
+  }
+  const pill=alvo.querySelector('.pill');
+  pill.classList.add(o.plataforma==='Amazon'?'az':'ml');
+  pill.textContent=o.plataforma;
+  alvo.querySelector('.tit').textContent=p.nome;
+  alvo.querySelector('.sig').textContent=o.titulo||'';
+  alvo.querySelector('.pr').textContent=o.preco||'Ver preço';
+  const ir=document.getElementById('ir');
+  ir.href=destino;
+  ir.dataset.destino=destino;
+  msg.textContent='Você será levado para '+o.plataforma+' em 2 segundos. Confira o valor atual na loja.';
+  document.querySelector('footer p').textContent=destino===comUtm(o.url)
+    ?'Você vai para a página da oferta na loja.'
+    :'Aviso de afiliado. A compra por este link pode gerar comissão.';
+  setTimeout(()=>{location.href=destino},2000);
+}
+encaminhar();
+</script>
+</body></html>

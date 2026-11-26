@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galeria de produtos - Achados do dia</title>
+<meta name="description" content="Galeria completa dos produtos capturados, com preco, plataforma e data da coleta.">
+<style>:root{--ink:#14171a;--mute:#5b6470;--line:#e3e6ea;--bg:#f6f7f9;--card:#fff;--ml:#ffe600;--mlink:#2d3277;--az:#232f3e;--ok:#0b7a3b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+header.top{padding:8px 0 18px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:16px;margin:22px 0 8px}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.sub a{color:var(--mute)}
+.aviso{font-size:12.5px;color:#6b5200;background:#fff8e6;border:1px solid #f0dfa8;border-radius:10px;padding:9px 12px;margin:14px 0 18px}
+.busca{display:flex;gap:8px;margin:0 0 12px}
+input[type=search]{flex:1;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff}
+input[type=search]:focus{outline:2px solid #b9c2cc;outline-offset:1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:start;text-decoration:none;color:inherit}
+a.card:hover{border-color:#9aa4b0}
+.pic{position:relative;background:#fbfbfc;border:1px solid #eef0f3;border-radius:10px;height:104px;display:flex;align-items:center;justify-content:center;padding:6px}
+.pic img{max-width:100%;max-height:92px;object-fit:contain}
+.vbadge{position:absolute;left:6px;bottom:6px;background:rgba(17,24,39,.85);color:#fff;font-size:10px;letter-spacing:.03em;padding:2px 6px;border-radius:6px}
+.intbadge{position:absolute;right:6px;top:6px;background:#0f766e;color:#fff;font-size:10px;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:6px;font-weight:700}
+.importacao{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:14px 16px}
+.importacao h2{margin-top:0;color:#0f766e}
+.importacao table.ficha tr.total th,.importacao table.ficha tr.total td{border-top:2px solid #99f6e4;font-size:1.05em}
+.info{min-width:0}
+.pills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+.pill{display:inline-block;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;font-weight:700}
+.pill.ml{background:var(--ml);color:var(--mlink)}
+.pill.az{background:var(--az);color:#fff}
+.tit{font-size:14.5px;font-weight:600;line-height:1.3;margin:0 0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sig{font-size:12.5px;color:var(--mute);margin:0 0 8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pr{font-size:15px;font-weight:800;color:var(--ok)}
+.btn{display:inline-block;font-size:13px;font-weight:700;text-decoration:none;padding:8px 12px;border-radius:9px;background:var(--ink);color:#fff;white-space:nowrap}
+.vazio{padding:32px 8px;text-align:center;color:var(--mute)}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+footer a{color:var(--mute)}
+
+/* PDP */
+.player{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player video{position:static;width:100%;height:auto;display:block;border-radius:12px;background:#000}
+.video-bloco{margin:14px 0}
+.vlabel{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 6px}
+.pdp-top{display:grid;grid-template-columns:1fr;gap:18px;margin:8px 0 4px}
+.galeria .principal{background:#fff;border:1px solid var(--line);border-radius:14px;height:280px;display:flex;align-items:center;justify-content:center;padding:14px}
+.galeria .principal img{max-width:100%;max-height:252px;object-fit:contain}
+.thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.thumb{width:60px;height:60px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.thumb[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.pdp-info h1{font-size:20px;margin:0 0 6px;line-height:1.25}
+.rating{font-size:13px;color:var(--mute);margin:0 0 12px}
+.estrelas{color:#e0a000;letter-spacing:1px}
+.ofertas{display:grid;gap:8px;margin:8px 0 10px}
+.oferta{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+.oferta:hover{border-color:var(--ink)}
+.oferta strong{font-size:15px}
+.oferta .of-tit small{display:block;font-size:11px;color:var(--mute);line-height:1.3;margin-top:2px}
+.oferta .ir{font-size:12.5px;font-weight:700;color:var(--mute)}
+.micro{font-size:11.5px;color:var(--mute);margin:6px 0 0}
+section ul{margin:6px 0;padding-left:20px}
+section li{margin:4px 0;font-size:14px}
+table.ficha{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.ficha th,table.ficha td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.ficha th{width:38%;color:var(--mute);font-weight:600}
+table.ficha tr:last-child th,table.ficha tr:last-child td{border-bottom:0}
+.aval{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 13px;margin:8px 0}
+.aval strong{display:block;font-size:13.5px;margin:2px 0}
+.aval p{margin:4px 0;font-size:13.5px}
+.aval small{color:var(--mute);font-size:11.5px}
+.resumo{font-size:12px;color:var(--mute)}
+
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.pdp-top{grid-template-columns:minmax(0,320px) 1fr;align-items:start}.galeria .principal{height:320px}.galeria .principal img{max-height:292px}}
+@media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
+
+.player:has(video){padding-top:0;background:transparent}
+
+.semimagem{color:#8a939e;font-size:12.5px}
+
+/* Botao de entrada do painel */
+.top-linha{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+a.entrar{display:inline-flex;align-items:center;min-height:2.2rem;padding:0 .8rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+a.entrar:hover{border-color:var(--mute)}
+
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--mute)}
+.stat b{color:var(--ink)}
+.semimagem{font-size:11px;color:var(--mute)}
+.pr{white-space:nowrap}
+.row .micro{margin:6px 0 0}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="top-linha"><h1>Galeria de produtos</h1><a class="entrar" href="/admin">Entrar</a></div>
+  <p class="sub">Todo produto capturado entra aqui primeiro. <strong>Mais recente no topo.</strong> Gerada do banco em 26/11/2026; ultima captura em 24/11/2026.</p>
+  <p class="sub"><a href="index.html">lista de ofertas</a></p>
+</header>
+<p class="aviso">Este site usa links de afiliado. Se voce comprar por aqui, podemos receber comissao - o preco para voce nao muda. Precos coletados na data de cada cartao e podem mudar na loja.</p>
+<div class="stats">
+  <span class="stat"><b>42</b> produtos</span>
+  <span class="stat"><b>50</b> ofertas</span>
+  <span class="stat"><b>17</b> com video</span>
+  <span class="stat"><b>0</b> internacionais</span>
+  <span class="stat"><b>0</b> sem foto</span>
+</div>
+<div class="grid">
+    <a class="card" href="/p/bebedouro-philco-pbe16">
+      <div class="pic"><img src="media/bebedouro-philco-pbe16-01.webp" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Bebedouro de Água Philco Eletrônico PBE16 (10 L ou 20 L, cinza)</p>
+        <p class="sig">Bivolt, duas torneiras e garrafão de 10 ou 20 L, a R$ 329,70 no Pix</p>
+        <div class="row"><span class="pr">R$ 329,70</span></div>
+        <p class="micro">capturado em 24/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/bicicleta-spinning-u-star">
+      <div class="pic"><img src="media/bicicleta-spinning-u-star-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Bicicleta Spinning U Star (volante 13 kg)</p>
+        <p class="sig">Volante de 13 kg e 8 níveis, a R$ 530,90 no Mercado Livre</p>
+        <div class="row"><span class="pr">R$ 530,90</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/cadeira-gamer-nitro">
+      <div class="pic"><img src="media/cadeira-gamer-nitro-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Cadeira Gamer Nitro Ergonômica (couro sintético)</p>
+        <p class="sig">Reclinável, com apoio para os pés, a R$ 899,90 no Mercado Livre</p>
+        <div class="row"><span class="pr">R$ 899,90</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/projetor-hy300-hardline">
+      <div class="pic"><img src="media/projetor-hy300-hardline-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Projetor Portátil HY300 Hardline (Android 11)</p>
+        <p class="sig">Imagem de 40 a 130 polegadas e rotação de 180°, a R$ 249,90 no Mercado Livre</p>
+        <div class="row"><span class="pr">R$ 249,90</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/smartwatch-huawei-band-10">
+      <div class="pic"><img src="media/smartwatch-huawei-band-10-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Smartwatch Huawei Band 10 (rosa)</p>
+        <p class="sig">Pulseira com monitoramento de sono e 50 m de resistência, a R$ 659,10 no Mercado Livre</p>
+        <div class="row"><span class="pr">R$ 659,10</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/parafusadeira-the-black-tools-tb-21px">
+      <div class="pic"><img src="media/parafusadeira-the-black-tools-tb-21px-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Parafusadeira de Impacto The Black Tools TB-21PX (21 V, 2 baterias)</p>
+        <p class="sig">21 V com duas baterias e maleta, a R$ 259,90 no Mercado Livre</p>
+        <div class="row"><span class="pr">R$ 259,90</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/airfryer-mondial-afon-12l">
+      <div class="pic"><img src="media/airfryer-mondial-afon-12l-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Airfryer Forno Mondial AFON-12L (12 L)</p>
+        <p class="sig">Forno e airfryer de 12 L com controle digital, a R$ 469,90 no Mercado Livre</p>
+        <div class="row"><span class="pr">R$ 469,90</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/power-bank-basike-20000-mah">
+      <div class="pic"><img src="media/power-bank-basike-20000-mah-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Power Bank Basike 20.000 mAh 22,5 W</p>
+        <p class="sig">20.000 mAh com cabos embutidos e display, a R$ 213,88 no Mercado Livre</p>
+        <div class="row"><span class="pr">R$ 213,88</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/escova-secadora-philco-pes19sg">
+      <div class="pic"><img src="media/escova-secadora-philco-pes19sg-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Escova Secadora Philco PES19SG (bivolt)</p>
+        <p class="sig">Escova que seca e modela em 1.300 W, bivolt, a R$ 143,90 no Mercado Livre</p>
+        <div class="row"><span class="pr">R$ 143,90</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/whey-black-skull-100-hd-900g">
+      <div class="pic"><img src="media/whey-black-skull-100-hd-900g-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Whey Protein Black Skull 100% HD 900 g (baunilha)</p>
+        <p class="sig">900 g de whey sabor baunilha, a R$ 149,90 no Mercado Livre</p>
+        <div class="row"><span class="pr">R$ 149,90</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/creatina-soldiers-nutrition-1kg">
+      <div class="pic"><img src="media/creatina-soldiers-nutrition-1kg-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Creatina Soldiers Nutrition 1 kg (sem sabor)</p>
+        <p class="sig">1 kg de creatina monohidratada sem sabor, a R$ 99,90 no Mercado Livre</p>
+        <div class="row"><span class="pr">R$ 99,90</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/cesto-de-roupas-flow-50l-ou">
+      <div class="pic"><img src="media/cesto-de-roupas-flow-50l-ou-1.jpg" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">TikTok Shop</span><span class="pill ml">Loja Ou</span></div>
+        <p class="tit">Cesto de Roupas Flow 50L Ou (duplo compartimento)</p>
+        <p class="sig">Divisória móvel 25/25 L ou 20/30 L e abertura frontal, por R$ 139,90 no TikTok Shop</p>
+        <div class="row"><span class="pr">R$ 139,90</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/alcool-isopropilico-quimivida-1000ml">
+      <div class="pic"><img src="media/alcool-isopropilico-quimivida-1000ml-1.webp" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Álcool Isopropílico Quimivida 1000 mL</p>
+        <p class="sig">1º em Limpa Telas no Mercado Livre, com anúncio do Anúncios Que Vendem</p>
+        <div class="row"><span class="pr">R$ 26,14</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/stanley-quencher-h2-0-1-18-l">
+      <div class="pic"><img src="media/stanley-quencher-h2-0-1-18-l-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Copo Stanley Quencher H2.0 1,18 L</p>
+        <p class="sig">Top 1 de Casa &amp; Cozinha nos EUA, com oferta nacional mais barata que importar</p>
+        <div class="row"><span class="pr">R$ 173,88</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/owala-freesip-710-ml">
+      <div class="pic"><img src="media/owala-freesip-710-ml-1.jpg" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Garrafa Owala FreeSip 710 ml (24 oz)</p>
+        <p class="sig">Campea de avaliacoes nos EUA, com oferta nacional abaixo do custo de importar</p>
+        <div class="row"><span class="pr">R$ 155,12</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/owala-kids-tumbler-355-ml">
+      <div class="pic"><img src="media/owala-kids-tumbler-355-ml-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Copo Owala Kids Tumbler 355 ml (12 oz)</p>
+        <p class="sig">Linha infantil da Owala com oferta nacional</p>
+        <div class="row"><span class="pr">R$ 158,66</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/brumate-hopsulator-trio">
+      <div class="pic"><img src="media/brumate-hopsulator-trio-1.jpg" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">BruMate Hopsulator Trio 3 em 1</p>
+        <p class="sig">Refrigerador de lata e copo termico no mesmo produto</p>
+        <div class="row"><span class="pr">R$ 275,97</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/quebra-cabeca-personalizado-200-pecas">
+      <div class="pic"><img src="media/quebra-cabeca-personalizado-200-pecas-1.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Quebra-cabeca personalizado com foto (200 pecas)</p>
+        <p class="sig">Presente personalizado para a janela de fim de ano</p>
+        <div class="row"><span class="pr">R$ 92,81</span></div>
+        <p class="micro">capturado em 23/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/purificador-electrolux-pe12p">
+      <div class="pic"><img src="media/pe12p-1.webp" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span><span class="pill az">Amazon</span></div>
+        <p class="tit">Purificador de Agua Electrolux PE12P</p>
+        <p class="sig">Anunciado pelo agente Anuncios Que Vendem (variacao 10)</p>
+        <div class="row"><span class="pr">R$ 597,90</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/sanduicheira-electrolux-esg20">
+      <div class="pic"><img src="media/esg20.jpg" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Loja Electrolux</span></div>
+        <p class="tit">Sanduicheira Electrolux Efficient Inox ESG20</p>
+        <p class="sig">Anunciado pelo agente Anuncios Que Vendem (variacao 1)</p>
+        <div class="row"><span class="pr">R$ 119,90</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/cafeteira-electrolux-ecm25">
+      <div class="pic"><img src="media/ecm25.jpg" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span><span class="pill az">Amazon</span></div>
+        <p class="tit">Cafeteira Electrolux ECM25 1,2 L</p>
+        <p class="sig">Anunciado pelo agente Anuncios Que Vendem (variacao 1)</p>
+        <div class="row"><span class="pr">R$ 198,00</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/airfryer-wap-ab1030">
+      <div class="pic"><img src="media/ab1030.jpg" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Air Fryer Wap Barbecue Heat 8 em 1 (AB1030)</p>
+        <p class="sig">Anunciado pelo agente Anuncios Que Vendem (lote v1)</p>
+        <div class="row"><span class="pr">R$ 609,90</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/monitor-gamer-hq32">
+      <div class="pic"><img src="media/hq32.jpg" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Monitor Gamer HQ 32&quot; Curvo 180Hz QHD</p>
+        <p class="sig">Anunciado pelo agente Anuncios Que Vendem (lote v8, midia revisada)</p>
+        <div class="row"><span class="pr">R$ 1.149,00</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/airfryer-forno-philips-walita-12l">
+      <div class="pic"><img src="https://m.media-amazon.com/images/I/61a0AdTUvPL._AC_SL300_.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Airfryer Forno Philips Walita 12L</p>
+        <p class="sig">airfryer forno de 12 L, a R$ 449,10 na Amazon</p>
+        <div class="row"><span class="pr">R$ 449,10</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/aspirador-wap-gtw-inox-20i">
+      <div class="pic"><img src="media/aspirador-wap-gtw-inox-20i-1.jpg" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Aspirador WAP GTW INOX 20i</p>
+        <p class="sig">20 L, 1900 W: aspira seco e molhado, com soprador</p>
+        <div class="row"><span class="pr">R$ 446,28</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/bicicleta-ergometrica-spinning-amazon">
+      <div class="pic"><img src="https://m.media-amazon.com/images/I/61e-Y4AgNzL._AC_SL300_.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Bicicleta Ergométrica Spinning (Amazon)</p>
+        <p class="sig">bicicleta ergométrica de entrada, a R$ 396,99 na Amazon</p>
+        <div class="row"><span class="pr">R$ 396,99</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/cadeira-gamer-com-apoio-para-os-pes">
+      <div class="pic"><img src="https://m.media-amazon.com/images/I/613NfdEWPyL._AC_SL300_.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Cadeira Gamer com Apoio para os Pés</p>
+        <p class="sig">cadeira gamer com apoio para os pés, a R$ 494,10 na Amazon</p>
+        <div class="row"><span class="pr">R$ 494,10</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/cicaplast-baume-b5-40-ml-la-roche-posay">
+      <div class="pic"><img src="https://http2.mlstatic.com/D_NQ_NP_611488-MLA80308705133_102024-O.webp" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span><span class="pill az">Amazon</span></div>
+        <p class="tit">Cicaplast Baume B5+ 40 ml (La Roche-Posay)</p>
+        <p class="sig">3º em Beleza e Cuidado Pessoal</p>
+        <div class="row"><span class="pr">R$ 64,37</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/compressor-de-ar-portatil-12-v">
+      <div class="pic"><img src="https://http2.mlstatic.com/D_NQ_NP_924499-MLA95707022776_102025-O.webp" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Compressor de ar portátil 12 V</p>
+        <p class="sig">3º em Acessórios para Veículos</p>
+        <div class="row"><span class="pr">ver preco</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/creatina-max-titanium-300g">
+      <div class="pic"><img src="https://m.media-amazon.com/images/I/51gt4U5kD-L._AC_SL300_.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Creatina Max Titanium 300g</p>
+        <p class="sig">creatina pura em pote de 300 g, a R$ 38,90 na Amazon</p>
+        <div class="row"><span class="pr">R$ 38,90</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/elseve-oleo-extraordinario-100-ml">
+      <div class="pic"><img src="https://http2.mlstatic.com/D_NQ_NP_765829-MLB81754415317_012025-O.webp" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span><span class="pill az">Amazon</span></div>
+        <p class="tit">Elseve Óleo Extraordinário 100 ml</p>
+        <p class="sig">1º em Beleza e Cuidado Pessoal</p>
+        <div class="row"><span class="pr">R$ 29,90</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/escova-modeladora-britania-bec04">
+      <div class="pic"><img src="https://m.media-amazon.com/images/I/41gJ4ogoJJL._AC_SL300_.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Escova Modeladora Britânia BEC04</p>
+        <p class="sig">escova modeladora de entrada, a R$ 55,90 na Amazon</p>
+        <div class="row"><span class="pr">R$ 55,90</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/filamento-pla-1-kg-para-impressao-3d">
+      <div class="pic"><img src="https://http2.mlstatic.com/D_NQ_NP_812023-CBT111350670420_052026-O-filamento-para-impressora-3d-pla-perfecto-branco.webp" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Filamento PLA 1 kg para impressão 3D</p>
+        <p class="sig">3º em Informática (nicho 3D)</p>
+        <div class="row"><span class="pr">ver preco</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/fone-soundcore-by-anker-p20i">
+      <div class="pic"><img src="https://http2.mlstatic.com/D_NQ_NP_962541-MLB95036044566_102025-O.webp" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span><span class="pill az">Amazon</span></div>
+        <p class="tit">Fone Soundcore by Anker P20i</p>
+        <p class="sig">1º em Eletrônicos, Áudio e Vídeo</p>
+        <div class="row"><span class="pr">R$ 118,75</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/growth-basic-whey-1kg">
+      <div class="pic"><img src="https://m.media-amazon.com/images/I/61a3T8i8whL._AC_SL300_.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Growth Basic Whey 1kg</p>
+        <p class="sig">whey de 1 kg com o menor preço por dose da lista, a R$ 67,41 na Amazon</p>
+        <div class="row"><span class="pr">R$ 67,41</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/mini-projetor-portatil-5g-wi-fi-6">
+      <div class="pic"><img src="https://m.media-amazon.com/images/I/519TeoR49WL._AC_SL300_.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Mini Projetor Portátil 5G Wi-Fi 6</p>
+        <p class="sig">projetor compacto com Wi-Fi 6, a R$ 170,90 na Amazon</p>
+        <div class="row"><span class="pr">R$ 170,90</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/papel-higienico">
+      <div class="pic"><img src="https://http2.mlstatic.com/D_Q_NP_2X_710576-MLA117488774728_102026-E.webp" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span><span class="pill az">Amazon</span></div>
+        <p class="tit">Papel higiênico</p>
+        <p class="sig">6 dos 10 top da Amazon</p>
+        <div class="row"><span class="pr">R$ 27,90</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/parafusadeira-wap-bpf-12-12v">
+      <div class="pic"><img src="https://m.media-amazon.com/images/I/81hJD-odFeL._AC_SL300_.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Parafusadeira WAP BPF-12 12V</p>
+        <p class="sig">parafusadeira sem fio 12 V, a R$ 105,89 na Amazon</p>
+        <div class="row"><span class="pr">R$ 105,89</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/power-bank-geonav-20-000-mah">
+      <div class="pic"><img src="https://m.media-amazon.com/images/I/719gCdfyVFL._AC_SL300_.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Power Bank Geonav 20.000 mAh</p>
+        <p class="sig">power bank de 20.000 mAh, a R$ 150 na Amazon</p>
+        <div class="row"><span class="pr">R$ 150,00</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/refil-acqua-pure">
+      <div class="pic"><img src="https://http2.mlstatic.com/D_Q_NP_2X_896538-MLA95386896873_102025-E.webp" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span><span class="pill az">Amazon</span></div>
+        <p class="tit">Refil Acqua Pure</p>
+        <p class="sig">top no ML e na Amazon</p>
+        <div class="row"><span class="pr">R$ 53,88</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/smartwatch-samsung-galaxy-fit3">
+      <div class="pic"><img src="https://m.media-amazon.com/images/I/61o3-pf41tL._AC_SL300_.jpg" alt="" loading="lazy"></div>
+      <div class="info">
+        <div class="pills"><span class="pill az">Amazon</span></div>
+        <p class="tit">Smartwatch Samsung Galaxy Fit3</p>
+        <p class="sig">pulseira Samsung de entrada, a R$ 195 na Amazon</p>
+        <div class="row"><span class="pr">R$ 195,00</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a>
+
+    <a class="card" href="/p/tenis-kappa-park-2-0">
+      <div class="pic"><img src="https://http2.mlstatic.com/D_NQ_NP_673624-MLA93118969207_092025-F.jpg" alt="" loading="lazy"><span class="vbadge">&#9654; video</span></div>
+      <div class="info">
+        <div class="pills"><span class="pill ml">Mercado Livre</span></div>
+        <p class="tit">Tênis Kappa Park 2.0</p>
+        <p class="sig">1º em Calçados, Roupas e Bolsas</p>
+        <div class="row"><span class="pr">ver preco</span></div>
+        <p class="micro">capturado em 22/11/2026</p>
+      </div>
+    </a></div>
+<footer>
+  <p><strong>42 produtos</strong> na galeria. Cada cartao leva a ficha do produto e a oferta na loja.</p>
+  <p>Aviso de afiliado: os links levam ao Mercado Livre, a Amazon ou a loja indicada com identificacao de afiliado. Nao vendemos nada diretamente.</p>
+</footer>
+</div>
+</body></html>

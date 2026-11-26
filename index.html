@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achados do dia - ofertas selecionadas</title>
+<meta name="description" content="Produtos selecionados com ficha, avaliacoes e link direto para a oferta no Mercado Livre e na Amazon.">
+<link rel="stylesheet" href="styles.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="top-linha"><h1>Achados do dia</h1><a class="entrar" href="/admin">Entrar</a></div>
+  <p class="sub">Produtos selecionados a mao, com ficha tecnica, avaliacoes e link direto para a oferta. <strong>Mais recentes primeiro.</strong> Atualizado em 23/11/2026.</p>
+  <p class="sub"><a href="galeria.html">Galeria completa</a> &middot; <a href="#grid">lista de ofertas</a></p>
+</header>
+<p class="aviso">Este site usa links de afiliado. Se voce comprar por aqui, podemos receber comissao - o preco para voce nao muda. Precos coletados em 23/11/2026 e podem mudar na loja.</p>
+<div class="busca"><input type="search" id="q" placeholder="Buscar produto (ex.: airfryer, creatina)" aria-label="Buscar produto"></div>
+<div class="chips" id="chips">
+  <button class="chip" data-plat="todas" aria-pressed="true">Todas</button>
+  <button class="chip" data-plat="Mercado Livre" aria-pressed="false">Mercado Livre</button>
+  <button class="chip" data-plat="Amazon" aria-pressed="false">Amazon</button>
+</div>
+<div class="grid" id="grid"></div>
+<p class="vazio" id="vazio" hidden>Nada encontrado com esse termo.</p>
+<footer>
+  <p><strong>42 produtos</strong> em 23/11/2026. Cada anuncio passa por uma pagina de confirmacao antes de ir para a loja.</p>
+  <p>Aviso de afiliado: os links levam ao Mercado Livre ou a Amazon com identificacao de afiliado. Nao vendemos nada diretamente.</p>
+</footer>
+</div>
+<script src="data.js?v=40671347"></script>
+<script>
+const grid=document.getElementById('grid'),vazio=document.getElementById('vazio'),q=document.getElementById('q');
+let plat='todas';
+function preco(p){const n=p.ofertas.filter(o=>o.precoNum>0).map(o=>o.precoNum);return n.length?'R$ '+Math.min(...n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'ver preco'}
+function render(){
+  const t=q.value.trim().toLowerCase();
+  const lista=window.PRODUTOS.filter(p=>{
+    const okP=plat==='todas'||p.ofertas.some(o=>o.plataforma===plat);
+    const okT=!t||(p.nome+' '+p.sinal+' '+p.categoria).toLowerCase().includes(t);
+    return okP&&okT;
+  });
+  grid.innerHTML=lista.map(p=>`
+    <a class="card" href="/p/${p.id}">
+      <div class="pic">${p.imagens[0]?`<img src="${p.imagens[0]}" alt="" loading="lazy">`:''}${p.videos.length?'<span class="vbadge">&#9654; video</span>':''}${p.internacional?'<span class="intbadge">internacional</span>':''}</div>
+      <div class="info">
+        <div class="pills">${[...new Set(p.ofertas.map(o=>o.plataforma))].map(pl=>`<span class="pill ${pl==='Amazon'?'az':'ml'}">${pl}</span>`).join('')}</div>
+        <p class="tit">${p.nome}</p>
+        <p class="sig">${p.sinal||''}</p>
+        <div class="row"><span class="pr">${preco(p)}</span><span class="btn">Ver ficha</span></div>
+      </div>
+    </a>`).join('');
+  vazio.hidden=lista.length>0;
+}
+q.addEventListener('input',render);
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;plat=b.dataset.plat;[...document.querySelectorAll('.chip')].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));render();});
+render();
+</script>
+</body></html>

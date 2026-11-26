@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produto - Achados do dia</title>
+<meta name="robots" content="index">
+<base href="/">
+<link rel="stylesheet" href="styles.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<p class="sub"><a href="index.html">&larr; voltar para a lista</a> &middot; <a href="galeria.html">galeria completa</a> &middot; <a class="entrar" href="/admin">Entrar</a></p>
+<div id="pdp"></div>
+<footer>
+  <p>Aviso de afiliado: ao clicar em uma oferta, voce vai para a loja por um link de afiliado. Preco, frete e condicoes sao da loja e podem mudar.</p>
+</footer>
+</div>
+<script src="data.js?v=40671347"></script>
+<script>
+const id=new URLSearchParams(location.search).get('id')||decodeURIComponent((location.pathname.match(/^[/]p[/]([^/]+)[/]?$/)||[])[1]||'');
+const p=(window.PRODUTOS||[]).find(x=>x.id===id);
+const box=document.getElementById('pdp');
+function brl(v){return 'R$ '+v.toFixed(2).replace('.',',')}
+if(!p){box.innerHTML='<p class="vazio">Produto nao encontrado.</p>';}
+else{
+  document.title=p.nome+' - Achados do dia';
+  // D50: a ficha e servida em /p/<id> (rewrite) e tambem em produto.html?id=;
+  // o canonical aponta sempre para a rota por produto.
+  const canon=document.createElement('link');
+  canon.rel='canonical';canon.href=location.origin+'/p/'+encodeURIComponent(p.id);
+  document.head.appendChild(canon);
+  const galeria=p.imagens.length?p.imagens.map((im,i)=>`<button class="thumb" data-i="${i}" aria-pressed="${i===0}"><img src="${im}" alt=""></button>`).join(''):'';
+  const ofertas=p.ofertas.map((o,i)=>`
+    <a class="oferta" href="/ir/${encodeURIComponent(p.id)}/${i}" rel="nofollow sponsored">
+      <span class="pill ${o.plataforma==='Amazon'?'az':'ml'}">${o.plataforma}</span>
+      <span class="of-tit"><strong>${o.preco||'ver preco'}</strong><small>${o.titulo||''}</small></span>
+      <span class="ir">Ver oferta &rarr;</span>
+    </a>`).join('');
+  const dest=p.destaques.length?`<section><h2>Destaques</h2><ul>${p.destaques.map(d=>`<li>${d}</li>`).join('')}</ul></section>`:'';
+  const linhas=[...(p.ficha||[]),['Marca',p.marca],['Categoria',p.categoria],
+                ['Nota',p.nota?`${p.nota} de 5`:''],['Avaliacoes',p.avaliacoes?String(p.avaliacoes):''],['Vendedor',p.vendedor]];
+  const ficha=linhas.filter(x=>x&&x[1]).map(x=>`<tr><th>${x[0]}</th><td>${x[1]}</td></tr>`).join('');
+  const rotulo={review:'Review em video',clipe:'Clipe do Cortes Virais',anuncio:'Anuncio produzido'};
+  const videoSec=p.videos.length?`<section><h2>Video</h2>${p.videos.map(v=>`
+      <div class="video-bloco">
+        <p class="vlabel">${(v.tipo==='anuncio'&&v.titulo)?v.titulo:(rotulo[v.tipo]||'Video')}${v.duracao?' &middot; '+v.duracao:''}${v.origem==='agente'?' &middot; Anuncios Que Vendem':''}</p>
+        ${v.yt?`<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}" title="${v.titulo}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+             :`<div class="player"><video controls playsinline preload="metadata" ${v.poster?`poster="${v.poster}"`:''} src="${v.arquivo}"></video></div>`}
+      </div>`).join('')}</section>`:'';
+  const avals=p.avaliacoesTexto.length?`<section><h2>Avaliacoes de compradores</h2>${p.avaliacoesTexto.map(a=>`
+      <div class="aval"><div class="estrelas">${'★'.repeat(a.nota)}</div><strong>${a.titulo||''}</strong>
+      <p>${a.texto||''}</p><small>${a.autor||'comprador'}${a.verificada?' - compra verificada':''}${a.traduzido?' - traduzido do '+(a.idiomaOriginal==='en'?'inglês':a.idiomaOriginal):''}</small></div>`).join('')}
+      <p class="resumo">Media de ${p.nota} em ${p.avaliacoes} avaliacoes na loja.</p></section>`
+    :(p.nota?`<section><h2>Avaliacoes</h2><p class="micro">Nota ${p.nota} de 5 na loja. As avaliacoes completas estao no anuncio.</p><p class="micro"><a href="${p.ofertas[0].url}" target="_blank" rel="noopener nofollow sponsored">ler as avaliacoes na loja</a></p></section>`:'');
+  const imp=p.importacao?`<section class="importacao"><h2>Compra internacional</h2>
+      <p class="micro">Nao encontramos oferta nacionalizada deste produto. O valor abaixo e uma <strong>estimativa de importacao</strong>, nao uma oferta a venda.</p>
+      <table class="ficha">
+        <tr><th>Produto no exterior</th><td>${p.importacao.moeda} ${p.importacao.preco.toFixed(2)}</td></tr>
+        <tr><th>Frete internacional${p.importacao.freteEstimado?' (estimado)':''}</th><td>${p.importacao.moeda} ${p.importacao.frete.toFixed(2)}</td></tr>
+        <tr><th>Cambio usado</th><td>R$ ${p.importacao.cambio.toFixed(4)} por ${p.importacao.moeda}${p.importacao.cotadoEm?' em '+p.importacao.cotadoEm:''}</td></tr>
+        <tr><th>Imposto de importacao</th><td>R$ ${p.importacao.ii.toFixed(2)}</td></tr>
+        <tr><th>ICMS (${(p.importacao.icmsAliquota*100).toFixed(0)}% por dentro)</th><td>R$ ${p.importacao.icms.toFixed(2)}</td></tr>
+        <tr><th>Margem (${(p.importacao.margemPct*100).toFixed(0)}%)</th><td>R$ ${p.importacao.margem.toFixed(2)}</td></tr>
+        <tr class="total"><th>Custo estimado no Brasil</th><td>R$ ${p.importacao.total.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</td></tr>
+      </table>
+      <p class="micro">Estimativa com II de 0% ate US$ 50 e 60% menos US$ 30 acima disso (Receita Federal, 12/06/2026). Frete e ICMS do seu estado podem mudar o total.</p></section>`:'';
+  box.innerHTML=`
+    <div class="pdp-top">
+      <div class="galeria">
+        <div class="principal">${p.imagens[0]?`<img id="principal" src="${p.imagens[0]}" alt="${p.nome}">`:'<span class="semimagem">sem foto do produto</span>'}</div>
+        ${galeria?`<div class="thumbs">${galeria}</div>`:''}
+      </div>
+      <div class="pdp-info">
+        <h1>${p.nome}</h1>
+        <p class="sig">${p.sinal||''}</p>
+        ${p.nota?`<p class="rating"><span class="estrelas">${'★'.repeat(Math.round(p.nota))}</span> ${p.nota} <small>(${p.avaliacoes} avaliacoes)</small></p>`:''}
+        <div class="ofertas">${ofertas}</div>
+        <p class="micro">${p.ofertas.length?'Precos coletados em '+p.ofertas[0].coleta+'. ':''}${p.internacional&&!p.ofertas.length?'Sem oferta nacional: veja a estimativa de importacao abaixo. ':''}${p.nota_extra||''}</p>
+      </div>
+    </div>
+    ${videoSec}
+    ${dest}
+    ${imp}
+    ${ficha?`<section><h2>Ficha tecnica</h2><table class="ficha">${ficha}</table></section>`:''}
+    ${avals}
+    <section><h2>Sobre os precos</h2><p class="micro">Os valores vem do anuncio na data da coleta e podem mudar sem aviso. Frete e prazo sao definidos pela loja no checkout.</p></section>`;
+  document.querySelectorAll('.thumb').forEach(t=>t.addEventListener('click',()=>{
+    document.getElementById('principal').src=p.imagens[+t.dataset.i];
+    document.querySelectorAll('.thumb').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));
+  }));
+}
+// Medicao de audiencia (C21): a ficha e uma pagina so (/produto.html) para todos
+// os produtos; o id vem na query e nao aparece no caminho registrado. Este evento
+// e o que permite dizer qual produto foi visto no nosso site.
+if(p){try{window.va&&window.va('event',{name:'ver_produto',data:{id:p.id}});}catch(e){}}
+</script>
+</body></html>
