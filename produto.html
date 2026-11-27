@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Produto - Achados do dia</title>
 <meta name="robots" content="index">
-<base href="/">
+<base href="/achados-do-dia/">
 <link rel="stylesheet" href="styles.css">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
+
 </head>
 <body>
 <div class="wrap">
-<p class="sub"><a href="index.html">&larr; voltar para a lista</a> &middot; <a href="galeria.html">galeria completa</a> &middot; <a class="entrar" href="/admin">Entrar</a></p>
+<p class="sub"><a href="index.html">&larr; voltar para a lista</a> &middot; <a href="galeria.html">galeria completa</a> &middot; <a class="entrar" href="https://achados-do-dia-five.vercel.app/admin">Entrar</a></p>
 <div id="pdp"></div>
 <footer>
   <p>Aviso de afiliado: ao clicar em uma oferta, voce vai para a loja por um link de afiliado. Preco, frete e condicoes sao da loja e podem mudar.</p>
 </footer>
 </div>
-<script src="data.js?v=40671347"></script>
+<script src="data.js?v=cb8dce02"></script>
 <script>
 const id=new URLSearchParams(location.search).get('id')||decodeURIComponent((location.pathname.match(/^[/]p[/]([^/]+)[/]?$/)||[])[1]||'');
 const p=(window.PRODUTOS||[]).find(x=>x.id===id);
@@ -30,11 +30,11 @@ else{
   // D50: a ficha e servida em /p/<id> (rewrite) e tambem em produto.html?id=;
   // o canonical aponta sempre para a rota por produto.
   const canon=document.createElement('link');
-  canon.rel='canonical';canon.href=location.origin+'/p/'+encodeURIComponent(p.id);
+  canon.rel='canonical';canon.href=location.origin+'/achados-do-dia/produto.html?id='+encodeURIComponent(p.id);
   document.head.appendChild(canon);
   const galeria=p.imagens.length?p.imagens.map((im,i)=>`<button class="thumb" data-i="${i}" aria-pressed="${i===0}"><img src="${im}" alt=""></button>`).join(''):'';
   const ofertas=p.ofertas.map((o,i)=>`
-    <a class="oferta" href="/ir/${encodeURIComponent(p.id)}/${i}" rel="nofollow sponsored">
+    <a class="oferta" href="go.html?id=${encodeURIComponent(p.id)}&o=${i}" rel="nofollow sponsored">
       <span class="pill ${o.plataforma==='Amazon'?'az':'ml'}">${o.plataforma}</span>
       <span class="of-tit"><strong>${o.preco||'ver preco'}</strong><small>${o.titulo||''}</small></span>
       <span class="ir">Ver oferta &rarr;</span>
@@ -51,8 +51,8 @@ else{
              :`<div class="player"><video controls playsinline preload="metadata" ${v.poster?`poster="${v.poster}"`:''} src="${v.arquivo}"></video></div>`}
       </div>`).join('')}</section>`:'';
   const avals=p.avaliacoesTexto.length?`<section><h2>Avaliacoes de compradores</h2>${p.avaliacoesTexto.map(a=>`
-      <div class="aval"><div class="estrelas">${'★'.repeat(a.nota)}</div><strong>${a.titulo||''}</strong>
-      <p>${a.texto||''}</p><small>${a.autor||'comprador'}${a.verificada?' - compra verificada':''}${a.traduzido?' - traduzido do '+(a.idiomaOriginal==='en'?'inglês':a.idiomaOriginal):''}</small></div>`).join('')}
+      <div class="aval"><div class="estrelas">${'â˜…'.repeat(a.nota)}</div><strong>${a.titulo||''}</strong>
+      <p>${a.texto||''}</p><small>${a.autor||'comprador'}${a.verificada?' - compra verificada':''}${a.traduzido?' - traduzido do '+(a.idiomaOriginal==='en'?'inglÃªs':a.idiomaOriginal):''}</small></div>`).join('')}
       <p class="resumo">Media de ${p.nota} em ${p.avaliacoes} avaliacoes na loja.</p></section>`
     :(p.nota?`<section><h2>Avaliacoes</h2><p class="micro">Nota ${p.nota} de 5 na loja. As avaliacoes completas estao no anuncio.</p><p class="micro"><a href="${p.ofertas[0].url}" target="_blank" rel="noopener nofollow sponsored">ler as avaliacoes na loja</a></p></section>`:'');
   const imp=p.importacao?`<section class="importacao"><h2>Compra internacional</h2>
@@ -76,7 +76,7 @@ else{
       <div class="pdp-info">
         <h1>${p.nome}</h1>
         <p class="sig">${p.sinal||''}</p>
-        ${p.nota?`<p class="rating"><span class="estrelas">${'★'.repeat(Math.round(p.nota))}</span> ${p.nota} <small>(${p.avaliacoes} avaliacoes)</small></p>`:''}
+        ${p.nota?`<p class="rating"><span class="estrelas">${'â˜…'.repeat(Math.round(p.nota))}</span> ${p.nota} <small>(${p.avaliacoes} avaliacoes)</small></p>`:''}
         <div class="ofertas">${ofertas}</div>
         <p class="micro">${p.ofertas.length?'Precos coletados em '+p.ofertas[0].coleta+'. ':''}${p.internacional&&!p.ofertas.length?'Sem oferta nacional: veja a estimativa de importacao abaixo. ':''}${p.nota_extra||''}</p>
       </div>

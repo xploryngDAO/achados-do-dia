@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achados do dia</title>
+<script>
+// GitHub Pages nao tem rewrite: /p/<id> e /ir/<id>/<n> caem aqui.
+// Mapeia a rota para produto.html?id= e go.html?id=&o= dentro do subcaminho do projeto.
+(function(){
+  var m=location.pathname.match(/\/p\/([^\/]+)\/?$/) || location.pathname.match(/\/ir\/([^\/]+)\/([^\/]+)\/?$/);
+  if(m){
+    var destino=(m.length===3?'go.html?id=':'produto.html?id=')+encodeURIComponent(decodeURIComponent(m[1]));
+    if(m.length===3)destino+='&o='+encodeURIComponent(decodeURIComponent(m[2]));
+    location.replace(location.pathname.replace(/\/p\/.*$|\/ir\/.*$/,'/')+destino);
+    return;
+  }
+  location.replace('/achados-do-dia/');
+})();
+</script>
+<meta http-equiv="refresh" content="3;url=/achados-do-dia/">
+</head>
+<body>
+<p>Redirecionando para a lista de produtos…</p>
+<p><a href="/achados-do-dia/">Achados do dia</a></p>
+</body>
+</html>

@@ -7,12 +7,12 @@
 <meta name="description" content="Produtos selecionados com ficha, avaliacoes e link direto para a oferta no Mercado Livre e na Amazon.">
 <link rel="stylesheet" href="styles.css">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
+
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="top-linha"><h1>Achados do dia</h1><a class="entrar" href="/admin">Entrar</a></div>
+  <div class="top-linha"><h1>Achados do dia</h1><a class="entrar" href="https://achados-do-dia-five.vercel.app/admin">Entrar</a></div>
   <p class="sub">Produtos selecionados a mao, com ficha tecnica, avaliacoes e link direto para a oferta. <strong>Mais recentes primeiro.</strong> Atualizado em 23/11/2026.</p>
   <p class="sub"><a href="galeria.html">Galeria completa</a> &middot; <a href="#grid">lista de ofertas</a></p>
 </header>
@@ -30,7 +30,7 @@
   <p>Aviso de afiliado: os links levam ao Mercado Livre ou a Amazon com identificacao de afiliado. Nao vendemos nada diretamente.</p>
 </footer>
 </div>
-<script src="data.js?v=40671347"></script>
+<script src="data.js?v=cb8dce02"></script>
 <script>
 const grid=document.getElementById('grid'),vazio=document.getElementById('vazio'),q=document.getElementById('q');
 let plat='todas';
@@ -43,7 +43,7 @@ function render(){
     return okP&&okT;
   });
   grid.innerHTML=lista.map(p=>`
-    <a class="card" href="/p/${p.id}">
+    <a class="card" href="produto.html?id=${p.id}">
       <div class="pic">${p.imagens[0]?`<img src="${p.imagens[0]}" alt="" loading="lazy">`:''}${p.videos.length?'<span class="vbadge">&#9654; video</span>':''}${p.internacional?'<span class="intbadge">internacional</span>':''}</div>
       <div class="info">
         <div class="pills">${[...new Set(p.ofertas.map(o=>o.plataforma))].map(pl=>`<span class="pill ${pl==='Amazon'?'az':'ml'}">${pl}</span>`).join('')}</div>
