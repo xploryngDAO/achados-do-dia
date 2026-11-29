@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Achados do dia</title>
 <script>
-// GitHub Pages nao tem rewrite: /p/<id> e /ir/<id>/<n> caem aqui.
+// GitHub Pages nao tem rewrite: /ir/<id>/<n> cai aqui; a ficha tem arquivo proprio em /p/<id>/.
 // Mapeia a rota para produto.html?id= e go.html?id=&o= dentro do subcaminho do projeto.
 (function(){
-  var m=location.pathname.match(/\/p\/([^\/]+)\/?$/) || location.pathname.match(/\/ir\/([^\/]+)\/([^\/]+)\/?$/);
+  var m=null;
   if(m){
     var destino=(m.length===3?'go.html?id=':'produto.html?id=')+encodeURIComponent(decodeURIComponent(m[1]));
     if(m.length===3)destino+='&o='+encodeURIComponent(decodeURIComponent(m[2]));

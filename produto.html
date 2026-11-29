@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Produto - Achados do dia</title>
-<meta name="robots" content="index">
+<meta name="robots" content="noindex,follow">
 <base href="/achados-do-dia/">
 <link rel="stylesheet" href="styles.css">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -12,7 +12,7 @@
 </head>
 <body>
 <div class="wrap">
-<p class="sub"><a href="index.html">&larr; voltar para a lista</a> &middot; <a href="galeria.html">galeria completa</a> &middot; <a class="entrar" href="https://achados-do-dia-five.vercel.app/admin">Entrar</a></p>
+<p class="sub"><a href="index.html">&larr; voltar para a lista</a> &middot; <a href="galeria.html">galeria completa</a> &middot; </p>
 <div id="pdp"></div>
 <footer>
   <p>Aviso de afiliado: ao clicar em uma oferta, voce vai para a loja por um link de afiliado. Preco, frete e condicoes sao da loja e podem mudar.</p>
@@ -27,11 +27,6 @@ function brl(v){return 'R$ '+v.toFixed(2).replace('.',',')}
 if(!p){box.innerHTML='<p class="vazio">Produto nao encontrado.</p>';}
 else{
   document.title=p.nome+' - Achados do dia';
-  // D50: a ficha e servida em /p/<id> (rewrite) e tambem em produto.html?id=;
-  // o canonical aponta sempre para a rota por produto.
-  const canon=document.createElement('link');
-  canon.rel='canonical';canon.href=location.origin+'/achados-do-dia/produto.html?id='+encodeURIComponent(p.id);
-  document.head.appendChild(canon);
   const galeria=p.imagens.length?p.imagens.map((im,i)=>`<button class="thumb" data-i="${i}" aria-pressed="${i===0}"><img src="${im}" alt=""></button>`).join(''):'';
   const ofertas=p.ofertas.map((o,i)=>`
     <a class="oferta" href="go.html?id=${encodeURIComponent(p.id)}&o=${i}" rel="nofollow sponsored">
