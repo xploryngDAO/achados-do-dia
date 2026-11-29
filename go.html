@@ -51,15 +51,6 @@ async function encaminhar(){
   // porque o UTM carimbado no destino vale para a loja e nao volta para o nosso painel.
   try{window.va&&window.va('event',{name:'saida_afiliado',data:{id:p.id,plataforma:o.plataforma,indice:indice}});}catch(e){}
   let destino=comUtm(https(o.urlAfiliado)||o.url);
-  try{
-    const consulta=new URLSearchParams({id:p.id,o:indice,url:o.url});
-    const resposta=await fetch('/api/afiliados?'+consulta,{cache:'no-store',signal:AbortSignal.timeout(1200)});
-    if(resposta.ok){
-      const link=await resposta.json();
-      const gerenciado=https(link.url);
-      if(link.gerenciado)destino=gerenciado?comUtm(gerenciado):comUtm(o.url);
-    }
-  }catch{ /* A oferta do catálogo continua acessível se a consulta falhar. */ }
   alvo.innerHTML=`<article class="card" style="margin:16px 0">
     <div class="pic"></div><div class="info"><span class="pill"></span>
     <p class="tit"></p><p class="sig"></p><div class="row"><span class="pr"></span>
