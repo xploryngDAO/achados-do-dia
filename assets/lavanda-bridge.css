@@ -1,0 +1,150 @@
+/* Camada Lavanda Minimal sobre o Achados do Dia.
+   Reaproveita a estrutura do site: só paleta, tipografia, raios e superfícies mudam.
+   Características preservadas: cartão de oferta com foto, preço, nota, selos de
+   plataforma (Mercado Livre e Amazon nas cores de marca do sistema) e aviso de afiliado. */
+
+:root {
+  --ink: var(--lm-ink);
+  --mute: var(--lm-muted);
+  --line: var(--lm-border);
+  --bg: var(--lm-canvas);
+  --card: var(--lm-surface);
+  --ml: var(--lm-brand-mercado-livre);
+  --mlink: var(--lm-brand-mercado-livre-ink);
+  --az: var(--lm-brand-amazon);
+  --ok: var(--lm-success-ink);
+}
+
+body {
+  font: var(--text-body) / 1.55 var(--font-ui);
+  background: var(--lm-canvas);
+  color: var(--lm-ink);
+}
+
+h1, h2, h3, .tit, .pr, .oferta strong {
+  font-family: var(--font-display);
+}
+h1 { font-weight: 600; letter-spacing: -0.02em; }
+h2 { font-weight: 600; }
+
+a { color: var(--lm-accent-ink); }
+:focus-visible { outline: 2px solid var(--lm-accent); outline-offset: 2px; }
+
+.wrap { max-width: 1000px; }
+
+header.top { padding-bottom: 12px; }
+.sub { color: var(--lm-muted); }
+.sub a { color: var(--lm-muted); }
+
+.aviso {
+  background: var(--lm-warning-soft);
+  color: var(--lm-warning-ink);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-meta);
+}
+
+input[type=search] {
+  background: var(--lm-surface);
+  border: 1px solid var(--lm-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--lm-ink);
+  font: var(--text-body) var(--font-ui);
+}
+input[type=search]:focus { outline: 2px solid var(--lm-accent); outline-offset: 0; border-color: var(--lm-accent); }
+input[type=search]::placeholder { color: var(--lm-faint); }
+
+.chip,
+a.entrar {
+  border-radius: var(--radius-xs);
+  background: var(--lm-surface);
+  border: 1px solid var(--lm-border);
+  color: var(--lm-ink);
+  font-family: var(--font-ui);
+}
+.chip:hover, a.entrar:hover { border-color: var(--lm-border-strong); background: var(--lm-surface-muted); }
+.chip[aria-pressed=true] {
+  background: var(--lm-accent);
+  border-color: var(--lm-accent);
+  color: var(--lm-on-accent);
+}
+
+.card {
+  background: var(--lm-surface);
+  border: 1px solid var(--lm-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-panel);
+}
+a.card:hover { border-color: var(--lm-accent); }
+.pic {
+  background: var(--lm-cover);
+  border: 1px solid var(--lm-border);
+  border-radius: var(--radius-xs);
+}
+.vbadge {
+  background: var(--lm-ink);
+  color: var(--lm-canvas);
+  border-radius: var(--radius-xs);
+}
+.intbadge { background: var(--lm-success); color: var(--lm-on-accent); border-radius: var(--radius-xs); }
+
+.pill { border-radius: var(--radius-xs); font-family: var(--font-ui); }
+.pill.ml { background: var(--lm-brand-mercado-livre); color: var(--lm-brand-mercado-livre-ink); }
+.pill.az { background: var(--lm-brand-amazon); color: var(--lm-brand-amazon-ink); }
+
+.tit { font-weight: 600; }
+.sig { color: var(--lm-muted); }
+.pr { color: var(--lm-success-ink); font-weight: 600; }
+.btn {
+  background: var(--lm-accent);
+  color: var(--lm-on-accent);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+}
+.btn:hover { background: var(--lm-accent-ink); }
+
+.vazio, .resumo, .micro, .vlabel, .rating, .semimagem { color: var(--lm-muted); }
+.estrelas { color: var(--lm-warning); }
+
+.player, .player video { border-radius: var(--radius-md); }
+.galeria .principal, .thumb, table.ficha, .oferta, .aval {
+  background: var(--lm-surface);
+  border: 1px solid var(--lm-border);
+  border-radius: var(--radius-md);
+}
+.thumb[aria-pressed=true] { border-color: var(--lm-accent); box-shadow: 0 0 0 1px var(--lm-accent); }
+.oferta:hover { border-color: var(--lm-accent); }
+.oferta .ir { color: var(--lm-muted); }
+
+.importacao {
+  background: var(--lm-surface-muted);
+  border: 1px solid var(--lm-border);
+  border-radius: var(--radius-md);
+}
+.importacao h2 { color: var(--lm-ink); }
+.importacao table.ficha tr.total th,
+.importacao table.ficha tr.total td { border-top: 2px solid var(--lm-border-strong); }
+
+footer { border-top: 1px solid var(--lm-border); color: var(--lm-muted); }
+footer a { color: var(--lm-muted); }
+
+/* Alternador de tema do sistema, fixo e discreto */
+.lavanda-tema {
+  position: fixed;
+  inset-inline-end: 14px;
+  inset-block-end: 14px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--lm-border-strong);
+  background: var(--lm-surface);
+  color: var(--lm-ink);
+  font: 600 var(--text-meta) var(--font-ui);
+  box-shadow: var(--shadow-panel);
+  cursor: pointer;
+}
+.lavanda-tema:hover { background: var(--lm-surface-muted); }
