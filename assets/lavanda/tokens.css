@@ -1,0 +1,95 @@
+/* Tokens extraídos da camada Lavanda Minimal do FavoritosAI. Ver PROVENANCE.md. */
+
+:root {
+  color-scheme: light;
+  --lm-canvas: #f6f6f8;
+  --lm-surface: #ffffff;
+  --lm-surface-muted: #f0f0f4;
+  --lm-container: #ebebf1;
+  --lm-ink: #18181b;
+  --lm-muted: #6b6b76;
+  --lm-faint: #8e8e99;
+  --lm-border: #e2e2e8;
+  --lm-border-strong: #cfcfd8;
+  --lm-accent: #4f46e5;
+  --lm-accent-ink: #4338ca;
+  --lm-on-accent: #ffffff;
+  --lm-accent-soft: #eeedfd;
+  --lm-on-accent-soft: #2d2a6e;
+  --lm-selected: #f3f2fd;
+  --lm-success: #15803d;
+  --lm-success-soft: #e8f7ee;
+  --lm-success-ink: #146c34;
+  --lm-warning: #b45309;
+  --lm-warning-soft: #fff4de;
+  --lm-warning-ink: #8a3f08;
+  --lm-danger: #b91c1c;
+  --lm-danger-soft: #fdecec;
+  --lm-danger-ink: #991b1b;
+  --lm-cover: #f1f1f5;
+  --lm-cover-alt: #e8e8ef;
+  --avatar-bg: var(--lm-ink);
+  --avatar-fg: #ffffff;
+  --lm-scrim: rgba(24, 24, 27, 0.44);
+  --font-display: "Roboto Flex", "Roboto", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ui: "DM Sans", "Roboto Flex", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Sans", ui-monospace, "Segoe UI Mono", monospace;
+  --text-body: 14px;
+  --text-meta: 12px;
+  /* Piso de legibilidade fechado com o Orquestrador em 25/11/2026: 12 px, sem
+     exceção. --text-micro existe só para nomear o papel do texto (rótulo curto),
+     não um tamanho menor que meta. */
+  --text-micro: 12px;
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-card: 14px;
+  --shadow-panel: 0 12px 28px -24px rgba(24, 24, 27, 0.28);
+  --lm-cover-shadow: none;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --avatar-bg: #f4f4f5;
+  --avatar-fg: #18181b;
+  --lm-scrim: rgba(0, 0, 0, 0.62);
+  --lm-canvas: #111113;
+  --lm-surface: #18181b;
+  --lm-surface-muted: #202024;
+  --lm-container: #26262b;
+  --lm-ink: #f4f4f5;
+  --lm-muted: #a1a1aa;
+  --lm-faint: #71717a;
+  --lm-border: #2c2c31;
+  --lm-border-strong: #3b3b42;
+  --lm-accent: #a5a0ff;
+  --lm-accent-ink: #c7c3ff;
+  --lm-on-accent: #1b1740;
+  --lm-accent-soft: rgba(165, 160, 255, 0.14);
+  --lm-on-accent-soft: #d9d6ff;
+  --lm-selected: rgba(165, 160, 255, 0.1);
+  --lm-success: #4ade80;
+  --lm-success-soft: rgba(74, 222, 128, 0.12);
+  --lm-success-ink: #86efac;
+  --lm-warning: #fbbf24;
+  --lm-warning-soft: rgba(251, 191, 36, 0.12);
+  --lm-warning-ink: #fcd34d;
+  --lm-danger: #f87171;
+  --lm-danger-soft: rgba(248, 113, 113, 0.12);
+  --lm-danger-ink: #fca5a5;
+  --lm-cover: #202024;
+  --lm-cover-alt: #26262b;
+  --shadow-panel: 0 14px 30px -26px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --text-body: 15px;
+    --text-micro: var(--text-meta);
+  }
+}
