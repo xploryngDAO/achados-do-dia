@@ -79,7 +79,6 @@ table.ficha tr:last-child th,table.ficha tr:last-child td{border-bottom:0}
 @media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
 
 .player:has(video){padding-top:0;background:transparent}
-.video-bloco .player video{width:auto;max-width:100%;max-height:70vh;margin:0 auto}
 
 .semimagem{color:#8a939e;font-size:12.5px}
 

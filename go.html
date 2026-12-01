@@ -5,16 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Redirecionando - Achados do dia</title>
-<base href="/achados-do-dia/">
+<base href="/">
 <link rel="stylesheet" href="styles.css">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-
-<meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem("lavanda-tema");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
-<link rel="stylesheet" href="/achados-do-dia/assets/lavanda.css">
-<link rel="stylesheet" href="/achados-do-dia/assets/tokens.css">
-<link rel="stylesheet" href="/achados-do-dia/assets/lavanda-bridge.css">
-<script src="/achados-do-dia/assets/lavanda-tema.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -23,7 +17,7 @@
 <p class="aviso" id="msg">Procurando a oferta...</p>
 <footer><p>Aviso de afiliado: ao continuar, voce vai para a loja por um link de afiliado.</p></footer>
 </div>
-<script src="data.js?v=cb8dce02"></script>
+<script src="data.js?v=d66e9580"></script>
 <script>
 const qs=new URLSearchParams(location.search);
 // D50: a saida e servida em /ir/<id>/<n> (rewrite para go.html); no navegador a query
@@ -57,6 +51,15 @@ async function encaminhar(){
   // porque o UTM carimbado no destino vale para a loja e nao volta para o nosso painel.
   try{window.va&&window.va('event',{name:'saida_afiliado',data:{id:p.id,plataforma:o.plataforma,indice:indice}});}catch(e){}
   let destino=comUtm(https(o.urlAfiliado)||o.url);
+  try{
+    const consulta=new URLSearchParams({id:p.id,o:indice,url:o.url});
+    const resposta=await fetch('/api/afiliados?'+consulta,{cache:'no-store',signal:AbortSignal.timeout(1200)});
+    if(resposta.ok){
+      const link=await resposta.json();
+      const gerenciado=https(link.url);
+      if(link.gerenciado)destino=gerenciado?comUtm(gerenciado):comUtm(o.url);
+    }
+  }catch{ /* A oferta do catálogo continua acessível se a consulta falhar. */ }
   alvo.innerHTML=`<article class="card" style="margin:16px 0">
     <div class="pic"></div><div class="info"><span class="pill"></span>
     <p class="tit"></p><p class="sig"></p><div class="row"><span class="pr"></span>
