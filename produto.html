@@ -15,10 +15,10 @@ body{background:var(--lm-canvas);color:var(--lm-ink);font-family:var(--font-ui)}
 </style>
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('lavanda-tema')||localStorage.getItem('jarvis-tema');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<link rel="stylesheet" href="/assets/lavanda/lavanda.css">
-<link rel="stylesheet" href="/assets/lavanda/tokens.css">
-<link rel="stylesheet" href="/assets/lavanda/lavanda-bridge.css">
-<script src="/assets/lavanda/tema.js" defer></script>
+<link rel="stylesheet" href="assets/lavanda/lavanda.css">
+<link rel="stylesheet" href="assets/lavanda/tokens.css">
+<link rel="stylesheet" href="assets/lavanda/lavanda-bridge.css">
+<script src="assets/lavanda/tema.js" defer></script>
 
 </head>
 <body>
@@ -62,8 +62,8 @@ else{
              :`<div class="player"><video controls playsinline preload="metadata" ${v.poster?`poster="${v.poster}"`:''} src="${v.arquivo}"></video></div>`}
       </div>`).join('')}</section>`:'';
   const avals=p.avaliacoesTexto.length?`<section><h2>Avaliacoes de compradores</h2>${p.avaliacoesTexto.map(a=>`
-      <div class="aval"><div class="estrelas">${'★'.repeat(a.nota)}</div><strong>${a.titulo||''}</strong>
-      <p>${a.texto||''}</p><small>${a.autor||'comprador'}${a.verificada?' - compra verificada':''}${a.traduzido?' - traduzido do '+(a.idiomaOriginal==='en'?'inglês':a.idiomaOriginal):''}</small></div>`).join('')}
+      <div class="aval"><div class="estrelas">${'â˜…'.repeat(a.nota)}</div><strong>${a.titulo||''}</strong>
+      <p>${a.texto||''}</p><small>${a.autor||'comprador'}${a.verificada?' - compra verificada':''}${a.traduzido?' - traduzido do '+(a.idiomaOriginal==='en'?'inglÃªs':a.idiomaOriginal):''}</small></div>`).join('')}
       <p class="resumo">Media de ${p.nota} em ${p.avaliacoes} avaliacoes na loja.</p></section>`
     :(p.nota?`<section><h2>Avaliacoes</h2><p class="micro">Nota ${p.nota} de 5 na loja. As avaliacoes completas estao no anuncio.</p><p class="micro"><a href="${p.ofertas[0].url}" target="_blank" rel="noopener nofollow sponsored">ler as avaliacoes na loja</a></p></section>`:'');
   const imp=p.importacao?`<section class="importacao"><h2>Compra internacional</h2>
@@ -87,7 +87,7 @@ else{
       <div class="pdp-info">
         <h1>${p.nome}</h1>
         <p class="sig">${p.sinal||''}</p>
-        ${p.nota?`<p class="rating"><span class="estrelas">${'★'.repeat(Math.round(p.nota))}</span> ${p.nota} <small>(${p.avaliacoes} avaliacoes)</small></p>`:''}
+        ${p.nota?`<p class="rating"><span class="estrelas">${'â˜…'.repeat(Math.round(p.nota))}</span> ${p.nota} <small>(${p.avaliacoes} avaliacoes)</small></p>`:''}
         <div class="ofertas">${ofertas}</div>
         <p class="micro">${p.ofertas.length?'Precos coletados em '+p.ofertas[0].coleta+'. ':''}${p.internacional&&!p.ofertas.length?'Sem oferta nacional: veja a estimativa de importacao abaixo. ':''}${p.nota_extra||''}</p>
       </div>

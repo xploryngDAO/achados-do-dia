@@ -13,10 +13,10 @@ body{background:var(--lm-canvas);color:var(--lm-ink);font-family:var(--font-ui)}
 </style>
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('lavanda-tema')||localStorage.getItem('jarvis-tema');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<link rel="stylesheet" href="/assets/lavanda/lavanda.css">
-<link rel="stylesheet" href="/assets/lavanda/tokens.css">
-<link rel="stylesheet" href="/assets/lavanda/lavanda-bridge.css">
-<script src="/assets/lavanda/tema.js" defer></script>
+<link rel="stylesheet" href="assets/lavanda/lavanda.css">
+<link rel="stylesheet" href="assets/lavanda/tokens.css">
+<link rel="stylesheet" href="assets/lavanda/lavanda-bridge.css">
+<script src="assets/lavanda/tema.js" defer></script>
 
 </head>
 <body>
@@ -53,7 +53,7 @@ function comUtm(u){
 }
 async function encaminhar(){
   if(!o||!https(o.url)||!/^(0|[1-9]\d*)$/.test(indice)){
-    msg.textContent='Oferta não encontrada. Volte para a lista.';
+    msg.textContent='Oferta nÃ£o encontrada. Volte para a lista.';
     return;
   }
   // Medicao de audiencia (C21): clique de saida. Disparado antes do redirecionamento,
@@ -68,7 +68,7 @@ async function encaminhar(){
       const gerenciado=https(link.url);
       if(link.gerenciado)destino=gerenciado?comUtm(gerenciado):comUtm(o.url);
     }
-  }catch{ /* A oferta do catálogo continua acessível se a consulta falhar. */ }
+  }catch{ /* A oferta do catÃ¡logo continua acessÃ­vel se a consulta falhar. */ }
   alvo.innerHTML=`<article class="card" style="margin:16px 0">
     <div class="pic"></div><div class="info"><span class="pill"></span>
     <p class="tit"></p><p class="sig"></p><div class="row"><span class="pr"></span>
@@ -83,14 +83,14 @@ async function encaminhar(){
   pill.textContent=o.plataforma;
   alvo.querySelector('.tit').textContent=p.nome;
   alvo.querySelector('.sig').textContent=o.titulo||'';
-  alvo.querySelector('.pr').textContent=o.preco||'Ver preço';
+  alvo.querySelector('.pr').textContent=o.preco||'Ver preÃ§o';
   const ir=document.getElementById('ir');
   ir.href=destino;
   ir.dataset.destino=destino;
-  msg.textContent='Você será levado para '+o.plataforma+' em 2 segundos. Confira o valor atual na loja.';
+  msg.textContent='VocÃª serÃ¡ levado para '+o.plataforma+' em 2 segundos. Confira o valor atual na loja.';
   document.querySelector('footer p').textContent=destino===comUtm(o.url)
-    ?'Você vai para a página da oferta na loja.'
-    :'Aviso de afiliado. A compra por este link pode gerar comissão.';
+    ?'VocÃª vai para a pÃ¡gina da oferta na loja.'
+    :'Aviso de afiliado. A compra por este link pode gerar comissÃ£o.';
   setTimeout(()=>{location.href=destino},2000);
 }
 encaminhar();
