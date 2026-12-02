@@ -8,10 +8,13 @@
 // GitHub Pages nao tem rewrite: /ir/<id>/<n> cai aqui; a ficha tem arquivo proprio em /p/<id>/.
 // Mapeia a rota para produto.html?id= e go.html?id=&o= dentro do subcaminho do projeto.
 (function(){
-  var m=null;
+  // GitHub Pages nao tem rewrite: /ir/<id>/<n> (e /p/<id> legado) caem no 404 do projeto.
+  // Mapeia a rota para produto.html?id= e go.html?id=&o= dentro do subcaminho do projeto.
+  var m=location.pathname.match(/[/]ir[/]([^/]+)[/]([^/]+)[/]?$/)||location.pathname.match(/[/]p[/]([^/]+)[/]?$/);
   if(m){
-    var destino=(m.length===3?'go.html?id=':'produto.html?id=')+encodeURIComponent(decodeURIComponent(m[1]));
-    if(m.length===3)destino+='&o='+encodeURIComponent(decodeURIComponent(m[2]));
+    var go=m.length===3;
+    var destino=(go?'go.html?id=':'produto.html?id=')+encodeURIComponent(decodeURIComponent(m[1]));
+    if(go)destino+='&o='+encodeURIComponent(decodeURIComponent(m[2]));
     location.replace(location.pathname.replace(/\/p\/.*$|\/ir\/.*$/,'/')+destino);
     return;
   }
