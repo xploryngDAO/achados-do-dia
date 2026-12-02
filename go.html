@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Redirecionando - Achados do dia</title>
 <base href="/">
-<link rel="stylesheet" href="styles.css">
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="assets/lavanda-minimal/lavanda.css">
+<style>
+  /* Só composicao. Nenhuma cor, raio ou fonte literal. */
+</style>
 <style>/* Página coberta pela camada Lavanda: as cores vêm dos tokens. */
 body{background:var(--lm-canvas);color:var(--lm-ink);font-family:var(--font-ui)}
 </style>
@@ -20,12 +21,18 @@ body{background:var(--lm-canvas);color:var(--lm-ink);font-family:var(--font-ui)}
 <script src="/assets/lavanda/tema.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-<p class="sub"><a href="javascript:history.back()">&larr; voltar</a></p>
-<div id="alvo"></div>
-<p class="aviso" id="msg">Procurando a oferta...</p>
-<footer><p>Aviso de afiliado: ao continuar, voce vai para a loja por um link de afiliado.</p></footer>
-</div>
+<main class="lm-page">
+<section class="lm-section">
+  <div class="lm-card lm-stack">
+    <p class="lm-meta"><a href="javascript:history.back()">&larr; voltar</a></p>
+    <div id="alvo"></div>
+    <p class="lm-meta lm-callout lm-callout--warning" id="msg" style="padding:10px 12px;margin-top:12px;border-left:3px solid var(--lm-warning);">Procurando a oferta...</p>
+  </div>
+</section>
+<footer class="lm-footer">
+  <p id="rodape">Aviso de afiliado: ao continuar, voce vai para a loja por um link de afiliado.</p>
+</footer>
+</main>
 <script src="data.js?v=d66e9580"></script>
 <script>
 const qs=new URLSearchParams(location.search);
@@ -36,7 +43,7 @@ const pid=qs.get('id')||decodeURIComponent(rota[1]||'');
 const p=(window.PRODUTOS||[]).find(x=>x.id===pid);
 const indice=qs.get('o')||decodeURIComponent(rota[2]||'')||'0';
 const o=p?.ofertas[Number(indice)];
-const alvo=document.getElementById('alvo'),msg=document.getElementById('msg');
+const alvo=document.getElementById('alvo'),msg=document.getElementById('msg'),rodape=document.getElementById('rodape');
 function https(u){
   try{const parsed=new URL(u);return parsed.protocol==='https:'&&!parsed.username&&!parsed.password?u:null;}
   catch{return null;}
@@ -56,8 +63,6 @@ async function encaminhar(){
     msg.textContent='Oferta não encontrada. Volte para a lista.';
     return;
   }
-  // Medicao de audiencia (C21): clique de saida. Disparado antes do redirecionamento,
-  // porque o UTM carimbado no destino vale para a loja e nao volta para o nosso painel.
   try{window.va&&window.va('event',{name:'saida_afiliado',data:{id:p.id,plataforma:o.plataforma,indice:indice}});}catch(e){}
   let destino=comUtm(https(o.urlAfiliado)||o.url);
   try{
@@ -69,26 +74,33 @@ async function encaminhar(){
       if(link.gerenciado)destino=gerenciado?comUtm(gerenciado):comUtm(o.url);
     }
   }catch{ /* A oferta do catálogo continua acessível se a consulta falhar. */ }
-  alvo.innerHTML=`<article class="card" style="margin:16px 0">
-    <div class="pic"></div><div class="info"><span class="pill"></span>
-    <p class="tit"></p><p class="sig"></p><div class="row"><span class="pr"></span>
-    <a class="btn" id="ir" rel="nofollow sponsored noopener">Ir para a loja</a></div></div></article>`;
+  alvo.innerHTML=`
+    <article class="lm-card lm-stack" style="margin:16px 0">
+      <div class="lm-product-media" style="aspect-ratio:1/1;"></div>
+      <div class="lm-row" style="gap:6px;flex-wrap:wrap;"><span class="lm-chip lm-chip--brand-${o.plataforma==='Amazon'?'amazon':'mercado-livre'}">${o.plataforma}</span></div>
+      <h3 class="lm-card__title"></h3>
+      <p class="lm-meta"></p>
+      <p class="lm-price"><span class="lm-price__current"></span></p>
+      <a class="lm-btn lm-btn--primary" id="ir" rel="nofollow sponsored noopener">Ir para a loja</a>
+    </article>`;
   if(p.imagens?.[0]){
     const img=document.createElement('img');
     const media=new URL(p.imagens[0],location.href);
-    if(media.protocol==='https:'||media.origin===location.origin){img.src=media.href;img.alt='';alvo.querySelector('.pic').append(img);}
+    if(media.protocol==='https:'||media.origin===location.origin){img.src=media.href;img.alt='';alvo.querySelector('.lm-product-media').append(img);}
   }
-  const pill=alvo.querySelector('.pill');
-  pill.classList.add(o.plataforma==='Amazon'?'az':'ml');
+  const mediaBox=alvo.querySelector('.lm-product-media');
+  mediaBox.style.display = p.imagens?.[0] ? 'block' : 'none';
+  const pill=alvo.querySelector('.lm-chip');
+  pill.classList.add(o.plataforma==='Amazon'?'lm-chip--brand-amazon':'lm-chip--brand-mercado-livre');
   pill.textContent=o.plataforma;
-  alvo.querySelector('.tit').textContent=p.nome;
-  alvo.querySelector('.sig').textContent=o.titulo||'';
-  alvo.querySelector('.pr').textContent=o.preco||'Ver preço';
+  alvo.querySelector('.lm-card__title').textContent=p.nome;
+  alvo.querySelector('.lm-meta').textContent=o.titulo||'';
+  alvo.querySelector('.lm-price__current').textContent=o.preco||'Ver preço';
   const ir=document.getElementById('ir');
   ir.href=destino;
   ir.dataset.destino=destino;
   msg.textContent='Você será levado para '+o.plataforma+' em 2 segundos. Confira o valor atual na loja.';
-  document.querySelector('footer p').textContent=destino===comUtm(o.url)
+  rodape.textContent=destino===comUtm(o.url)
     ?'Você vai para a página da oferta na loja.'
     :'Aviso de afiliado. A compra por este link pode gerar comissão.';
   setTimeout(()=>{location.href=destino},2000);

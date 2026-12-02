@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F6F6F8">
 <title>Produto - Achados do dia</title>
 <meta name="description" content="Produto selecionado com ficha tecnica, avaliacoes e link para a oferta">
 <meta name="robots" content="index">
@@ -10,7 +11,47 @@
 <link rel="canonical" href="https://xploryngdao.github.io/achados-do-dia/p/__ID__/">
 {og}
 {jsonld}
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/lavanda-minimal/lavanda.css">
+<style>
+  /* Só composicao. Nenhuma cor, raio ou fonte literal. */
+  .lm-pdp-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  .lm-pdp-media { display: grid; gap: 8px; }
+  .lm-pdp-principal { aspect-ratio: 4/3; background: var(--lm-cover); border: 1px solid var(--lm-border); border-radius: var(--radius-card); display: grid; place-items: center; overflow: hidden; }
+  .lm-pdp-principal > img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .lm-pdp-thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .lm-pdp-thumb { width: 60px; height: 60px; border: 1px solid var(--lm-border); border-radius: var(--radius-xs); background: var(--lm-surface); cursor: pointer; padding: 4px; box-sizing: border-box; }
+  .lm-pdp-thumb > img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .lm-pdp-thumb[aria-pressed=true] { border-color: var(--lm-accent); box-shadow: 0 0 0 1px var(--lm-accent); }
+  .lm-pdp-player { position: relative; padding-top: 56.25%; background: var(--lm-cover); border-radius: var(--radius-md); overflow: hidden; }
+  .lm-pdp-player iframe, .lm-pdp-player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .lm-pdp-player video { position: static; width: 100%; height: auto; display: block; border-radius: var(--radius-md); background: var(--lm-cover); }
+  .lm-pdp-player:has(video) { padding-top: 0; background: transparent; }
+  .lm-pdp-oferta { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; text-decoration: none; border: 1px solid var(--lm-border); border-radius: var(--radius-sm); padding: 11px 12px; color: inherit; }
+  .lm-pdp-oferta:hover { border-color: var(--lm-border-strong); }
+  .lm-pdp-oferta strong { font-size: 15px; }
+  .lm-pdp-oferta .lm-pdp-of-tit small { display: block; font-size: var(--text-meta); color: var(--lm-muted); line-height: 1.3; margin-top: 2px; }
+  .lm-pdp-oferta .lm-pdp-ir { font-size: 12.5px; font-weight: 600; color: var(--lm-muted); }
+  .lm-pdp-rating { font-size: 13px; color: var(--lm-muted); margin: 0 0 12px; }
+  .lm-pdp-estrelas { color: var(--lm-warning); letter-spacing: 1px; }
+  .lm-pdp-semimagem { color: var(--lm-muted); font-size: var(--text-meta); }
+  .lm-pdp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .lm-pdp-table th, .lm-pdp-table td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--lm-border); vertical-align: top; }
+  .lm-pdp-table th { width: 38%; color: var(--lm-muted); font-weight: 600; }
+  .lm-pdp-table tr:last-child th, .lm-pdp-table tr:last-child td { border-bottom: 0; }
+  .lm-pdp-aval { border: 1px solid var(--lm-border); border-radius: var(--radius-sm); padding: 11px 13px; margin: 8px 0; background: var(--lm-surface); }
+  .lm-pdp-aval strong { display: block; font-size: 13.5px; margin: 2px 0; }
+  .lm-pdp-aval p { margin: 4px 0; font-size: 13.5px; }
+  .lm-pdp-aval small { color: var(--lm-muted); font-size: var(--text-meta); }
+  .lm-pdp-resumo { font-size: var(--text-meta); color: var(--lm-muted); }
+  .lm-pdp-importacao { background: var(--lm-surface); border: 1px solid var(--lm-border); border-radius: var(--radius-md); padding: 14px 16px; margin: 8px 0; }
+  .lm-pdp-importacao h2 { margin-top: 0; color: var(--lm-ink); }
+  .lm-pdp-video-bloco { margin: 14px 0; }
+  .lm-pdp-vlabel { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--lm-muted); margin: 0 0 6px; }
+  @media (min-width: 640px) {
+    .lm-pdp-grid { grid-template-columns: minmax(0, 320px) 1fr; align-items: start; }
+    .lm-pdp-principal { aspect-ratio: auto; height: 320px; }
+  }
+</style>
 <style>/* Página coberta pela camada Lavanda: as cores vêm dos tokens. */
 body{background:var(--lm-canvas);color:var(--lm-ink);font-family:var(--font-ui)}
 </style>
@@ -22,53 +63,59 @@ body{background:var(--lm-canvas);color:var(--lm-ink);font-family:var(--font-ui)}
 <script src="/assets/lavanda/tema.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-<p class="sub"><a href="https://xploryngdao.github.io/achados-do-dia/">lista de ofertas</a> &middot; <a href="https://xploryngdao.github.io/achados-do-dia/galeria.html">galeria completa</a> &middot; <a class="entrar" href="#">Entrar</a></p>
-<div id="pdp"></div>
-<footer>
+<main class="lm-page">
+<section class="lm-section">
+  <div class="lm-row" style="gap:8px;flex-wrap:wrap;align-items:center;">
+    <a class="lm-btn lm-btn--ghost lm-btn--sm" href="https://xploryngdao.github.io/achados-do-dia/">lista de ofertas</a>
+    <a class="lm-btn lm-btn--ghost lm-btn--sm" href="https://xploryngdao.github.io/achados-do-dia/galeria.html">galeria completa</a>
+    <a class="lm-btn lm-btn--ghost lm-btn--sm" href="#">Entrar</a>
+  </div>
+</section>
+
+<section class="lm-section" id="pdp"></section>
+
+<footer class="lm-footer">
   <p>Aviso de afiliado: ao clicar em uma oferta, voce vai para a loja por um link de afiliado. Preco, frete e condicoes sao da loja e podem mudar.</p>
 </footer>
-</div>
+</main>
 <script src="data.js?v=d66e9580"></script>
 <script>
 const id=new URLSearchParams(location.search).get('id')||decodeURIComponent((location.pathname.match(/^[/]p[/]([^/]+)[/]?$/)||[])[1]||'');
 const p=(window.PRODUTOS||[]).find(x=>x.id===id);
 const box=document.getElementById('pdp');
 function brl(v){return 'R$ '+v.toFixed(2).replace('.',',')}
-if(!p){box.innerHTML='<p class="vazio">Produto nao encontrado.</p>';}
+if(!p){box.innerHTML='<div class="lm-empty"><p>Produto nao encontrado.</p></div>';}
 else{
   document.title=p.nome+' - Achados do dia';
-  // D50: a ficha e servida em /p/<id> (rewrite) e tambem em produto.html?id=;
-  // o canonical aponta sempre para a rota por produto.
   const canon=document.createElement('link');
   canon.rel='canonical';canon.href=location.origin+'/p/'+encodeURIComponent(p.id);
   document.head.appendChild(canon);
-  const galeria=p.imagens.length?p.imagens.map((im,i)=>`<button class="thumb" data-i="${i}" aria-pressed="${i===0}"><img src="${im}" alt=""></button>`).join(''):'';
+  const galeria=p.imagens.length?p.imagens.map((im,i)=>`<button class="lm-pdp-thumb" data-i="${i}" aria-pressed="${i===0}"><img src="${im}" alt=""></button>`).join(''):'';
   const ofertas=p.ofertas.map((o,i)=>`
-    <a class="oferta" href="/ir/${encodeURIComponent(p.id)}/${i}" rel="nofollow sponsored">
-      <span class="pill ${o.plataforma==='Amazon'?'az':'ml'}">${o.plataforma}</span>
-      <span class="of-tit"><strong>${o.preco||'ver preco'}</strong><small>${o.titulo||''}</small></span>
-      <span class="ir">Ver oferta &rarr;</span>
+    <a class="lm-pdp-oferta" href="/ir/${encodeURIComponent(p.id)}/${i}" rel="nofollow sponsored">
+      <span class="lm-chip lm-chip--brand-${o.plataforma==='Amazon'?'amazon':'mercado-livre'}">${o.plataforma}</span>
+      <span class="lm-pdp-of-tit"><strong>${o.preco||'ver preco'}</strong><small>${o.titulo||''}</small></span>
+      <span class="lm-pdp-ir">Ver oferta &rarr;</span>
     </a>`).join('');
-  const dest=p.destaques.length?`<section><h2>Destaques</h2><ul>${p.destaques.map(d=>`<li>${d}</li>`).join('')}</ul></section>`:'';
+  const dest=p.destaques.length?`<section class="lm-section"><h2>Destaques</h2><ul>${p.destaques.map(d=>`<li>${d}</li>`).join('')}</ul></section>`:'';
   const linhas=[...(p.ficha||[]),['Marca',p.marca],['Categoria',p.categoria],
                 ['Nota',p.nota?`${p.nota} de 5`:''],['Avaliacoes',p.avaliacoes?String(p.avaliacoes):''],['Vendedor',p.vendedor]];
   const ficha=linhas.filter(x=>x&&x[1]).map(x=>`<tr><th>${x[0]}</th><td>${x[1]}</td></tr>`).join('');
   const rotulo={review:'Review em video',clipe:'Clipe do Cortes Virais',anuncio:'Anuncio produzido'};
-  const videoSec=p.videos.length?`<section><h2>Video</h2>${p.videos.map(v=>`
-      <div class="video-bloco">
-        <p class="vlabel">${(v.tipo==='anuncio'&&v.titulo)?v.titulo:(rotulo[v.tipo]||'Video')}${v.duracao?' &middot; '+v.duracao:''}${v.origem==='agente'?' &middot; Anuncios Que Vendem':''}</p>
-        ${v.yt?`<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}" title="${v.titulo}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
-             :`<div class="player"><video controls playsinline preload="metadata" ${v.poster?`poster="${v.poster}"`:''} src="${v.arquivo}"></video></div>`}
+  const videoSec=p.videos.length?`<section class="lm-section"><h2>Video</h2>${p.videos.map(v=>`
+      <div class="lm-pdp-video-bloco">
+        <p class="lm-pdp-vlabel">${(v.tipo==='anuncio'&&v.titulo)?v.titulo:(rotulo[v.tipo]||'Video')}${v.duracao?' &middot; '+v.duracao:''}${v.origem==='agente'?' &middot; Anuncios Que Vendem':''}</p>
+        ${v.yt?`<div class="lm-pdp-player"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}" title="${v.titulo}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+             :`<div class="lm-pdp-player"><video controls playsinline preload="metadata" ${v.poster?`poster="${v.poster}"`:''} src="${v.arquivo}"></video></div>`}
       </div>`).join('')}</section>`:'';
-  const avals=p.avaliacoesTexto.length?`<section><h2>Avaliacoes de compradores</h2>${p.avaliacoesTexto.map(a=>`
-      <div class="aval"><div class="estrelas">${'★'.repeat(a.nota)}</div><strong>${a.titulo||''}</strong>
+  const avals=p.avaliacoesTexto.length?`<section class="lm-section"><h2>Avaliacoes de compradores</h2>${p.avaliacoesTexto.map(a=>`
+      <div class="lm-pdp-aval"><div class="lm-pdp-estrelas">${'★'.repeat(a.nota)}</div><strong>${a.titulo||''}</strong>
       <p>${a.texto||''}</p><small>${a.autor||'comprador'}${a.verificada?' - compra verificada':''}${a.traduzido?' - traduzido do '+(a.idiomaOriginal==='en'?'inglês':a.idiomaOriginal):''}</small></div>`).join('')}
-      <p class="resumo">Media de ${p.nota} em ${p.avaliacoes} avaliacoes na loja.</p></section>`
-    :(p.nota?`<section><h2>Avaliacoes</h2><p class="micro">Nota ${p.nota} de 5 na loja. As avaliacoes completas estao no anuncio.</p><p class="micro"><a href="${p.ofertas[0].url}" target="_blank" rel="noopener nofollow sponsored">ler as avaliacoes na loja</a></p></section>`:'');
-  const imp=p.importacao?`<section class="importacao"><h2>Compra internacional</h2>
-      <p class="micro">Nao encontramos oferta nacionalizada deste produto. O valor abaixo e uma <strong>estimativa de importacao</strong>, nao uma oferta a venda.</p>
-      <table class="ficha">
+      <p class="lm-pdp-resumo">Media de ${p.nota} em ${p.avaliacoes} avaliacoes na loja.</p></section>`
+    :(p.nota?`<section class="lm-section"><h2>Avaliacoes</h2><p class="lm-pdp-resumo">Nota ${p.nota} de 5 na loja. As avaliacoes completas estao no anuncio.</p><p class="lm-pdp-resumo"><a href="${p.ofertas[0].url}" target="_blank" rel="noopener nofollow sponsored">ler as avaliacoes na loja</a></p></section>`:'');
+  const imp=p.importacao?`<section class="lm-section"><div class="lm-pdp-importacao"><h2>Compra internacional</h2>
+      <p class="lm-pdp-resumo">Nao encontramos oferta nacionalizada deste produto. O valor abaixo e uma <strong>estimativa de importacao</strong>, nao uma oferta a venda.</p>
+      <table class="lm-pdp-table">
         <tr><th>Produto no exterior</th><td>${p.importacao.moeda} ${p.importacao.preco.toFixed(2)}</td></tr>
         <tr><th>Frete internacional${p.importacao.freteEstimado?' (estimado)':''}</th><td>${p.importacao.moeda} ${p.importacao.frete.toFixed(2)}</td></tr>
         <tr><th>Cambio usado</th><td>R$ ${p.importacao.cambio.toFixed(4)} por ${p.importacao.moeda}${p.importacao.cotadoEm?' em '+p.importacao.cotadoEm:''}</td></tr>
@@ -77,30 +124,30 @@ else{
         <tr><th>Margem (${(p.importacao.margemPct*100).toFixed(0)}%)</th><td>R$ ${p.importacao.margem.toFixed(2)}</td></tr>
         <tr class="total"><th>Custo estimado no Brasil</th><td>R$ ${p.importacao.total.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</td></tr>
       </table>
-      <p class="micro">Estimativa com II de 0% ate US$ 50 e 60% menos US$ 30 acima disso (Receita Federal, 12/06/2026). Frete e ICMS do seu estado podem mudar o total.</p></section>`:'';
+      <p class="lm-pdp-resumo">Estimativa com II de 0% ate US$ 50 e 60% menos US$ 30 acima disso (Receita Federal, 12/06/2026). Frete e ICMS do seu estado podem mudar o total.</p></div></section>`:'';
   box.innerHTML=`
-    <div class="pdp-top">
-      <div class="galeria">
-        <div class="principal">${p.imagens[0]?`<img id="principal" src="${p.imagens[0]}" alt="${p.nome}">`:'<span class="semimagem">sem foto do produto</span>'}</div>
-        ${galeria?`<div class="thumbs">${galeria}</div>`:''}
+    <div class="lm-pdp-grid">
+      <div class="lm-pdp-media">
+        <div class="lm-pdp-principal">${p.imagens[0]?`<img id="principal" src="${p.imagens[0]}" alt="${p.nome}">`:'<span class="lm-pdp-semimagem">sem foto do produto</span>'}</div>
+        ${galeria?`<div class="lm-pdp-thumbs">${galeria}</div>`:''}
       </div>
-      <div class="pdp-info">
+      <div class="lm-stack">
         <h1>${p.nome}</h1>
-        <p class="sig">${p.sinal||''}</p>
-        ${p.nota?`<p class="rating"><span class="estrelas">${'★'.repeat(Math.round(p.nota))}</span> ${p.nota} <small>(${p.avaliacoes} avaliacoes)</small></p>`:''}
-        <div class="ofertas">${ofertas}</div>
-        <p class="micro">${p.ofertas.length?'Precos coletados em '+p.ofertas[0].coleta+'. ':''}${p.internacional&&!p.ofertas.length?'Sem oferta nacional: veja a estimativa de importacao abaixo. ':''}${p.nota_extra||''}</p>
+        <p class="lm-meta">${p.sinal||''}</p>
+        ${p.nota?`<p class="lm-pdp-rating"><span class="lm-pdp-estrelas">${'★'.repeat(Math.round(p.nota))}</span> ${p.nota} <small>(${p.avaliacoes} avaliacoes)</small></p>`:''}
+        <div class="lm-stack" style="gap:8px;">${ofertas}</div>
+        <p class="lm-pdp-resumo">${p.ofertas.length?'Precos coletados em '+p.ofertas[0].coleta+'. ':''}${p.internacional&&!p.ofertas.length?'Sem oferta nacional: veja a estimativa de importacao abaixo. ':''}${p.nota_extra||''}</p>
       </div>
     </div>
     ${videoSec}
     ${dest}
     ${imp}
-    ${ficha?`<section><h2>Ficha tecnica</h2><table class="ficha">${ficha}</table></section>`:''}
+    ${ficha?`<section class="lm-section"><h2>Ficha tecnica</h2><table class="lm-pdp-table">${ficha}</table></section>`:''}
     ${avals}
-    <section><h2>Sobre os precos</h2><p class="micro">Os valores vem do anuncio na data da coleta e podem mudar sem aviso. Frete e prazo sao definidos pela loja no checkout.</p></section>`;
-  document.querySelectorAll('.thumb').forEach(t=>t.addEventListener('click',()=>{
+    <section class="lm-section"><h2>Sobre os precos</h2><p class="lm-pdp-resumo">Os valores vem do anuncio na data da coleta e podem mudar sem aviso. Frete e prazo sao definidos pela loja no checkout.</p></section>`;
+  document.querySelectorAll('.lm-pdp-thumb').forEach(t=>t.addEventListener('click',()=>{
     document.getElementById('principal').src=p.imagens[+t.dataset.i];
-    document.querySelectorAll('.thumb').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));
+    document.querySelectorAll('.lm-pdp-thumb').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));
   }));
 }
 // Medicao de audiencia (C21): a ficha e uma pagina so (/produto.html) para todos
