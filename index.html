@@ -31,17 +31,42 @@ body{background:var(--lm-canvas);color:var(--lm-ink);font-family:var(--font-ui)}
 <div class="wrap">
 <header class="top">
   <div class="top-linha"><h1>Achados do dia</h1></div>
-  <p class="sub">Produtos selecionados a mao, com ficha tecnica, avaliacoes e link direto para a oferta. <strong>Mais recentes primeiro.</strong> Atualizado em 25/11/2026.</p>
+  <p class="sub">Produtos selecionados a mao, com ficha tecnica, avaliacoes e link direto para a oferta. <strong>Mais recentes primeiro.</strong> Atualizado em 06/12/2026.</p>
   <p class="sub"><a href="galeria.html">Galeria completa</a> &middot; <a href="#grid">lista de ofertas</a></p>
 </header>
-<p class="aviso">Este site usa links de afiliado. Se voce comprar por aqui, podemos receber comissao - o preco para voce nao muda. Precos coletados em 25/11/2026 e podem mudar na loja.</p>
+<p class="aviso">Este site usa links de afiliado. Se voce comprar por aqui, podemos receber comissao - o preco para voce nao muda. Precos coletados em 06/12/2026 e podem mudar na loja.</p>
 <div class="busca"><input type="search" id="q" placeholder="Buscar produto (ex.: airfryer, creatina)" aria-label="Buscar produto"></div>
 <div class="chips" id="chips">
   <button class="chip" data-plat="todas" aria-pressed="true">Todas</button>
   <button class="chip" data-plat="Mercado Livre" aria-pressed="false">Mercado Livre</button>
   <button class="chip" data-plat="Amazon" aria-pressed="false">Amazon</button>
 </div>
+<!-- numeros-do-dia:inicio -->
+<style>
+  .hoje { margin: 22px 0 8px; padding: 16px 16px 10px; border: 1px solid var(--lm-border);
+    border-radius: var(--radius-lg); background: var(--lm-surface); }
+  .hoje-topo { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .hoje-topo h2 { margin: 0; font-family: var(--font-display); font-size: var(--text-body); }
+  .hoje-topo p { margin: 0; color: var(--lm-muted); font-size: var(--text-meta); }
+  .hoje-lista { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+  .hoje-item { border-top: 1px solid var(--lm-border); }
+  .hoje-item:first-child { border-top: 0; }
+  .hoje-item a { display: grid; grid-template-columns: 34px 52px 1fr auto; align-items: center;
+    gap: 10px; padding: 8px 4px; text-decoration: none; color: inherit; border-radius: var(--radius-sm); }
+  .hoje-item a:hover, .hoje-item a:focus-visible { background: var(--lm-accent-soft); }
+  .hoje-n { font-family: var(--font-mono); font-weight: 700; font-size: var(--text-body);
+    color: var(--lm-on-accent-soft); background: var(--lm-accent-soft); width: 30px; height: 30px;
+    border-radius: var(--radius-sm); display: grid; place-items: center; }
+  .hoje-item img { width: 52px; height: 52px; object-fit: contain; border-radius: var(--radius-xs); }
+  .hoje-txt { min-width: 0; }
+  .hoje-txt b { display: block; font-size: var(--text-meta); font-weight: 600; line-height: 1.25; }
+  .hoje-txt small { color: var(--lm-muted); font-size: var(--text-micro); }
+  .hoje-pr { font-weight: 700; font-size: var(--text-meta); white-space: nowrap; }
+</style>
+<section class="hoje" id="hoje" aria-labelledby="hoje-t"><div class="hoje-topo"><h2 id="hoje-t">Achados de hoje &middot; 1 a 6</h2><p>A mesma ordem do vídeo. Os seis somam R$ 268,45.</p></div><ol class="hoje-lista"><li class="hoje-item"><a href="p/tapete-borracha-gol-g5/"><span class="hoje-n">1</span><img src="tapete-borracha-gol-g5.webp" alt="Tapete de borracha Gol G5, 3 peças" width="52" height="52" loading="lazy" decoding="async"><span class="hoje-txt"><b>Tapete de borracha Gol G5, 3 peças</b><small>1 &middot; O chão</small></span><span class="hoje-pr">R$ 69,99</span></a></li><li class="hoje-item"><a href="p/capa-volante-couro-ecologico/"><span class="hoje-n">2</span><img src="capa-volante-couro-ecologico.webp" alt="Capa de volante costurada, couro ecológico" width="52" height="52" loading="lazy" decoding="async"><span class="hoje-txt"><b>Capa de volante costurada, couro ecológico</b><small>2 &middot; A mão</small></span><span class="hoje-pr">R$ 19,00</span></a></li><li class="hoje-item"><a href="p/suporte-celular-retrovisor-360/"><span class="hoje-n">3</span><img src="suporte-celular-retrovisor-360.webp" alt="Suporte de celular para retrovisor" width="52" height="52" loading="lazy" decoding="async"><span class="hoje-txt"><b>Suporte de celular para retrovisor</b><small>3 &middot; O olhar</small></span><span class="hoje-pr">R$ 26,90</span></a></li><li class="hoje-item"><a href="p/organizador-porta-malas-impermeavel/"><span class="hoje-n">4</span><img src="organizador-porta-malas-impermeavel.webp" alt="Organizador de porta-malas impermeável" width="52" height="52" loading="lazy" decoding="async"><span class="hoje-txt"><b>Organizador de porta-malas impermeável</b><small>4 &middot; A bagunça</small></span><span class="hoje-pr">R$ 47,00</span></a></li><li class="hoje-item"><a href="p/kit-lavagem-cera-shampoo-apc/"><span class="hoje-n">5</span><img src="kit-lavagem-cera-shampoo-apc.webp" alt="Kit de lavagem automotiva 5 itens" width="52" height="52" loading="lazy" decoding="async"><span class="hoje-txt"><b>Kit de lavagem automotiva 5 itens</b><small>5 &middot; O cuidado</small></span><span class="hoje-pr">R$ 74,57</span></a></li><li class="hoje-item"><a href="p/aromatizante-carro-novo-bugatti-1l/"><span class="hoje-n">6</span><img src="aromatizante-carro-novo-bugatti-1l.webp" alt="Aromatizante carro novo Bugatti 1 L" width="52" height="52" loading="lazy" decoding="async"><span class="hoje-txt"><b>Aromatizante carro novo Bugatti 1 L</b><small>6 &middot; O cheiro</small></span><span class="hoje-pr">R$ 30,99</span></a></li></ol></section>
+<!-- numeros-do-dia:fim -->
 <!-- __CARDS__-->
+<div class="grid" id="grid">
 <a class="card" href="p/tapete-borracha-gol-g5/">
   <div class="pic">
     <img src="tapete-borracha-gol-g5.webp" alt="Tapete de borracha Gol G5, 3 peças" width="104" height="104" loading="lazy" decoding="async">
@@ -744,6 +769,7 @@ body{background:var(--lm-canvas);color:var(--lm-ink);font-family:var(--font-ui)}
     <div class="row"><span class="pr">R$ 92,81</span><span class="btn">Ver ficha</span></div>
   </div>
 </a>
+</div>
 <p class="vazio" id="vazio" hidden>Nada encontrado com esse termo.</p>
 <footer>
   <p><strong>54 produtos</strong> em 06/12/2026. Cada anuncio passa por uma pagina de confirmacao antes de ir para a loja.</p>
@@ -757,22 +783,16 @@ let plat='todas';
 function preco(p){const n=p.ofertas.filter(o=>o.precoNum>0).map(o=>o.precoNum);return n.length?'R$ '+Math.min(...n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'ver preco'}
 function render(){
   const t=q.value.trim().toLowerCase();
-  const lista=window.PRODUTOS.filter(p=>{
-    const okP=plat==='todas'||p.ofertas.some(o=>o.plataforma===plat);
-    const okT=!t||(p.nome+' '+p.sinal+' '+p.categoria).toLowerCase().includes(t);
-    return okP&&okT;
+  let visiveis=0;
+  grid.querySelectorAll('a.card').forEach(a=>{
+    const nome=(a.querySelector('.tit')||{}).textContent||'';
+    const sinal=(a.querySelector('.sig')||{}).textContent||'';
+    const plats=[...a.querySelectorAll('.pill')].map(x=>x.textContent.trim().toLowerCase());
+    const okT=!t||(nome+' '+sinal).toLowerCase().includes(t);
+    const okP=plat==='todas'||plats.includes(plat.toLowerCase());
+    const ok=okT&&okP; a.hidden=!ok; if(ok)visiveis++;
   });
-  grid.innerHTML=lista.map(p=>`
-    <a class="card" href="p/${p.id}/">
-      <div class="pic">${p.imagens[0]?`<img src="${p.imagens[0]}" alt="" loading="lazy">`:''}${p.videos.length?'<span class="vbadge">&#9654; video</span>':''}${p.internacional?'<span class="intbadge">internacional</span>':''}</div>
-      <div class="info">
-        <div class="pills">${[...new Set(p.ofertas.map(o=>o.plataforma))].map(pl=>`<span class="pill ${pl==='Amazon'?'az':'ml'}">${pl}</span>`).join('')}</div>
-        <p class="tit">${p.nome}</p>
-        <p class="sig">${p.sinal||''}</p>
-        <div class="row"><span class="pr">${preco(p)}</span><span class="btn">Ver ficha</span></div>
-      </div>
-    </a>`).join('');
-  vazio.hidden=lista.length>0;
+  vazio.hidden=visiveis>0;
 }
 q.addEventListener('input',render);
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;plat=b.dataset.plat;[...document.querySelectorAll('.chip')].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));render();});
