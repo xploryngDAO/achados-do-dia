@@ -1,7 +1,7 @@
 # Achados do dia
 
 Catálogo de ofertas de afiliado com ficha técnica, nota da loja e preço com data de coleta.
-54 produtos. Preço é o do anúncio na data indicada; a loja é Mercado Livre, Amazon ou outra listada na ficha.
+58 produtos. Preço é o do anúncio na data indicada; a loja é Mercado Livre, Amazon ou outra listada na ficha.
 Links de oferta são de afiliado. Não vendemos diretamente.
 
 ## Páginas
@@ -11,6 +11,12 @@ Links de oferta são de afiliado. Não vendemos diretamente.
 - Mapa do site: https://xploryngdao.github.io/achados-do-dia/sitemap.xml
 
 ## Produtos
+- Aspirador de Pó Vertical Electrolux 1450W STK15 2 em 1 1,6L Filtro Hepa — R$ 249,95 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/aspirador-electrolux-stk15/
+- Sanduicheira Efficient Inox Electrolux ESG20 com 750W — R$ 149,90 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/sanduicheira-electrolux-esg20-ml/
+- Batedeira Planetária Philco 900W 5L Preta 12 Velocidades Turbo PBP90A — R$ 336,84 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/batedeira-philco-pbp90a/
+- Liquidificador Turbo Power Mondial 550W L-99 FB — R$ 92,13 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/liquidificador-mondial-l-99/
+- Cafeteira Elétrica Electrolux 30 Xícaras com Timer ECM25 Granite Grey — R$ 249,90 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/cafeteira-electrolux-ecm25-timer/
+- Air Fryer Oven Britânia 11L 8 Funções 1800W Painel Digital BAF11A — R$ 329,00 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/air-fryer-oven-britania-baf11a/
 - Tapete de borracha Gol G5, 3 peças — R$ 69,99 — coletado em 2026-12-06 — https://xploryngdao.github.io/achados-do-dia/p/tapete-borracha-gol-g5/
 - Capa de volante costurada, couro ecológico — R$ 19,00 — coletado em 2026-12-06 — https://xploryngdao.github.io/achados-do-dia/p/capa-volante-couro-ecologico/
 - Suporte de celular para retrovisor — R$ 26,90 — coletado em 2026-12-06 — https://xploryngdao.github.io/achados-do-dia/p/suporte-celular-retrovisor-360/
@@ -34,34 +40,32 @@ Links de oferta são de afiliado. Não vendemos diretamente.
 - Escova Secadora Philco PES19SG (bivolt) — R$ 156,00 — coletado em 2026-11-23T22:40:00 — https://xploryngdao.github.io/achados-do-dia/p/escova-secadora-philco-pes19sg/
 - Power Bank Basike 20.000 mAh 22,5 W — R$ 142,00 — coletado em 2026-11-23T22:40:00 — https://xploryngdao.github.io/achados-do-dia/p/power-bank-basike-20000-mah/
 - Airfryer Forno Mondial AFON-12L (12 L) — R$ 517,00 — coletado em 2026-11-23T22:40:00 — https://xploryngdao.github.io/achados-do-dia/p/airfryer-mondial-afon-12l/
-- Cesto de Roupas Flow 50L Ou (duplo compartimento) — R$ 139,90 — coletado em 2026-11-23T21:50:00 — https://xploryngdao.github.io/achados-do-dia/p/cesto-de-roupas-flow-50l-ou/
-- Copo Stanley Quencher H2.0 1,18 L — R$ 173,88 — coletado em 2026-11-23 — https://xploryngdao.github.io/achados-do-dia/p/stanley-quencher-h2-0-1-18-l/
-- Garrafa Owala FreeSip 710 ml (24 oz) — R$ 155,12 — coletado em 2026-11-23 — https://xploryngdao.github.io/achados-do-dia/p/owala-freesip-710-ml/
-- Copo Owala Kids Tumbler 355 ml (12 oz) — R$ 158,66 — coletado em 2026-11-23 — https://xploryngdao.github.io/achados-do-dia/p/owala-kids-tumbler-355-ml/
-- BruMate Hopsulator Trio 3 em 1 — R$ 275,97 — coletado em 2026-11-23 — https://xploryngdao.github.io/achados-do-dia/p/brumate-hopsulator-trio/
-- Quebra-cabeca personalizado com foto (200 pecas) — R$ 92,81 — coletado em 2026-11-23 — https://xploryngdao.github.io/achados-do-dia/p/quebra-cabeca-personalizado-200-pecas/
+- Cesto de Roupas Flow 50L Ou (duplo compartimento) — R$ 185,72 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/cesto-de-roupas-flow-50l-ou/
+- Copo Stanley Quencher H2.0 1,18 L — R$ 186,85 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/stanley-quencher-h2-0-1-18-l/
+- Garrafa Owala FreeSip 710 ml (24 oz) — R$ 249,21 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/owala-freesip-710-ml/
+- Copo Owala Kids Tumbler 355 ml (12 oz) — R$ 182,44 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/owala-kids-tumbler-355-ml/
+- BruMate Hopsulator Trio 3 em 1 — R$ 387,59 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/brumate-hopsulator-trio/
+- Quebra-cabeca personalizado com foto (200 pecas) — preço na data da coleta — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/quebra-cabeca-personalizado-200-pecas/
 - Álcool Isopropílico Quimivida 1000 mL — R$ 49,00 — coletado em 2026-11-23 — https://xploryngdao.github.io/achados-do-dia/p/alcool-isopropilico-quimivida-1000ml/
 - Monitor Gamer HQ 32" Curvo 180Hz QHD — R$ 1.149,00 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/monitor-gamer-hq32/
 - Air Fryer Wap Barbecue Heat 8 em 1 (AB1030) — R$ 529,00 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/airfryer-wap-ab1030/
-- Cafeteira Electrolux ECM25 1,2 L — R$ 309,00 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/cafeteira-electrolux-ecm25/
-- Sanduicheira Electrolux Efficient Inox ESG20 — R$ 119,90 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/sanduicheira-electrolux-esg20/
-- Purificador de Agua Electrolux PE12P — R$ 899,00 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/purificador-electrolux-pe12p/
-- Airfryer Forno Philips Walita 12L — R$ 449,10 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/airfryer-forno-philips-walita-12l/
-- Aspirador WAP GTW INOX 20i — R$ 446,28 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/aspirador-wap-gtw-inox-20i/
-- Bicicleta Ergométrica Spinning (Amazon) — R$ 396,99 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/bicicleta-ergometrica-spinning-amazon/
-- Cadeira Gamer com Apoio para os Pés — R$ 494,10 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/cadeira-gamer-com-apoio-para-os-pes/
+- Purificador de Agua Electrolux PE12P — R$ 899,00 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/purificador-electrolux-pe12p/
+- Airfryer Forno Philips Walita 12L — R$ 567,10 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/airfryer-forno-philips-walita-12l/
+- Aspirador WAP GTW INOX 20i — R$ 441,80 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/aspirador-wap-gtw-inox-20i/
+- Bicicleta Ergométrica Spinning (Amazon) — R$ 446,40 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/bicicleta-ergometrica-spinning-amazon/
+- Cadeira Gamer com Apoio para os Pés — R$ 609,90 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/cadeira-gamer-com-apoio-para-os-pes/
 - Cicaplast Baume B5+ 40 ml (La Roche-Posay) — R$ 77,00 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/cicaplast-baume-b5-40-ml-la-roche-posay/
 - Compressor de ar portátil 12 V — preço na data da coleta — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/compressor-de-ar-portatil-12-v/
-- Creatina Max Titanium 300g — R$ 38,90 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/creatina-max-titanium-300g/
-- Elseve Óleo Extraordinário 100 ml — R$ 29,90 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/elseve-oleo-extraordinario-100-ml/
-- Escova Modeladora Britânia BEC04 — R$ 55,90 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/escova-modeladora-britania-bec04/
+- Creatina Max Titanium 300g — R$ 38,90 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/creatina-max-titanium-300g/
+- Elseve Óleo Extraordinário 100 ml — R$ 34,90 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/elseve-oleo-extraordinario-100-ml/
+- Escova Modeladora Britânia BEC04 — R$ 71,13 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/escova-modeladora-britania-bec04/
 - Filamento PLA 1 kg para impressão 3D — R$ 73,00 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/filamento-pla-1-kg-para-impressao-3d/
-- Fone Soundcore by Anker P20i — R$ 118,75 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/fone-soundcore-by-anker-p20i/
-- Growth Basic Whey 1kg — R$ 67,41 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/growth-basic-whey-1kg/
-- Mini Projetor Portátil 5G Wi-Fi 6 — R$ 170,90 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/mini-projetor-portatil-5g-wi-fi-6/
+- Fone Soundcore by Anker P20i — R$ 114,00 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/fone-soundcore-by-anker-p20i/
+- Growth Basic Whey 1kg — R$ 74,90 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/growth-basic-whey-1kg/
+- Mini Projetor Portátil 5G Wi-Fi 6 — R$ 162,35 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/mini-projetor-portatil-5g-wi-fi-6/
 - Papel higiênico — R$ 38,00 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/papel-higienico/
-- Parafusadeira WAP BPF-12 12V — R$ 105,89 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/parafusadeira-wap-bpf-12-12v/
-- Power Bank Geonav 20.000 mAh — R$ 150 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/power-bank-geonav-20-000-mah/
+- Parafusadeira WAP BPF-12 12V — R$ 149,46 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/parafusadeira-wap-bpf-12-12v/
+- Power Bank Geonav 20.000 mAh — R$ 193,25 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/power-bank-geonav-20-000-mah/
 - Refil Acqua Pure — R$ 78,00 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/refil-acqua-pure/
-- Smartwatch Samsung Galaxy Fit3 — R$ 195 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/smartwatch-samsung-galaxy-fit3/
+- Smartwatch Samsung Galaxy Fit3 — R$ 225,90 — coletado em 2026-12-07 — https://xploryngdao.github.io/achados-do-dia/p/smartwatch-samsung-galaxy-fit3/
 - Tênis Kappa Park 2.0 — R$ 82,00 — coletado em 2026-11-22 — https://xploryngdao.github.io/achados-do-dia/p/tenis-kappa-park-2-0/
