@@ -9,7 +9,7 @@
 <meta property="og:site_name" content="Achados do dia">
 <meta property="og:title" content="Achados do dia - ofertas selecionadas">
 <meta property="og:description" content="Produtos selecionados com ficha, avaliacoes e link direto para a oferta no Mercado Livre e na Amazon.">
-<meta property="og:url" content="https://xploryngdao.github.io/achados-do-dia/">
+<meta property="og:url" content="https://xploryngdao.github.io/achados-do-dia/"><link rel="canonical" href="https://xploryngdao.github.io/achados-do-dia/">
 <meta property="og:image" content="https://xploryngdao.github.io/achados-do-dia/assets/lavanda/og-default.png">
 <meta property="og:locale" content="pt_BR">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Achados do dia","url":"https://xploryngdao.github.io/achados-do-dia/","potentialAction":{"@type":"SearchAction","target":"https://xploryngdao.github.io/achados-do-dia/?q={search_string}","query-input":"required name=search_string"}}</script>
@@ -794,6 +794,10 @@ function render(){
   });
   vazio.hidden=visiveis>0;
 }
+// busca-por-url
+const params=new URLSearchParams(location.search);
+const termoUrl=params.get('q');
+if(termoUrl){q.value=termoUrl}
 q.addEventListener('input',render);
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;plat=b.dataset.plat;[...document.querySelectorAll('.chip')].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));render();});
 render();
